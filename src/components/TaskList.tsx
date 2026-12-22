@@ -260,6 +260,7 @@ export function TaskList({
     <main className={paneClass} style={list ? ({ '--list-color': list.color } as CSSProperties) : undefined}>
       {background && <ListBackdrop bg={background} />}
       {fresh && allDone && <Celebration kind={fresh} done={justDone} />}
+      {!picking && <p className="welcome-msg">Welcome, Dan.</p>}
       {picking ? (
         <header className="pane-header pick-header">
           <button className="icon-btn" onClick={stopPicking} aria-label="Stop selecting">

@@ -753,7 +753,7 @@ input[type='checkbox'] {
   backdrop-filter: blur(10px);
 }
 
-.tasks-pane.photo-bg :is(.pane-header h1, .sort-bar > .muted, .group-title, .empty) {
+.tasks-pane.photo-bg :is(.welcome-msg, .pane-header h1, .sort-bar > .muted, .group-title, .empty) {
   text-shadow:
     0 0 6px var(--bg),
     0 0 16px var(--bg);
@@ -834,6 +834,17 @@ input[type='checkbox'] {
   gap: 8px;
   padding: 14px 20px 10px;
   padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+.welcome-msg {
+  margin: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 20px 0;
+  color: var(--muted);
+}
+
+/* the message above already clears the phone's status bar */
+.welcome-msg + .pane-header {
+  padding-top: 4px;
 }
 
 .pane-header h1 {
@@ -2033,6 +2044,7 @@ mark {
     z-index: 15;
     background: rgba(15, 23, 42, 0.4);
   }
+  .welcome-msg,
   .pane-header {
     padding-left: 14px;
     padding-right: 14px;
