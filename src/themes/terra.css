@@ -1,0 +1,207 @@
+/*
+ * Terra: a 16-bit RPG look in window art cut from the owner's sheet (art/terra, built by
+ * build.mjs): framed, textured windows in eight styles, chosen per device in Settings
+ * (windowStyles in THEMES, set as <html data-win>), the glove cursor, the Final Fantasy 3/6 pixel
+ * font by Veylon (src/assets/fonts/LICENSE.md) and Retro's sounds. Its features are in THEMES
+ * (theme.ts); the shared window layout is windows.css.
+ *
+ * Each window is a 9-slice border-image (8 px pieces drawn at 2×) over its tiled fill. Three
+ * styles (Marble, Granite, Forest) have no frame in the sheet, so their texture runs to the edge.
+ */
+@font-face {
+  font-family: 'Final Fantasy 3/6';
+  src: url('../assets/fonts/final-fantasy-36.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root.terra {
+  --bg: #06081a;
+  --bg-soft: #12152e;
+  --bg-hover: #1e2244;
+  --border: #5a6290;
+  --text: #ffffff;
+  --muted: #c8d0f0;
+  --danger: #ff9d8a;
+  --ok: #8ef0a0;
+  --warn: #ffe45c;
+  --flag: #ffb070;
+  --radius: 0;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+
+  /* windows.css: the frame's 8 px pieces at 2×; the border keeps content clear of its lines, and
+     the image reaches past it over fill that matches the tile */
+  --win: var(--win-tile) 0 0 / 64px 64px;
+  --win-image: var(--win-frame) 8 / 16px / 0 repeat;
+  --win-border: 10px solid transparent;
+  --win-radius: 0;
+  --win-edge: none;
+  --win-rule: 2px dotted rgba(255, 255, 255, 0.2);
+  --win-hover: rgba(255, 255, 255, 0.08);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23181828' d='M5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM4 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM14 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM15 4h1v1h-1zM0 5h1v1h-1zM14 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM10 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM10 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM9 11h1v1h-1z'/%3E%3Cpath fill='%23a0c0c0' d='M5 1h1v1h-1zM6 2h1v1h-1zM4 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1z'/%3E%3Cpath fill='%23f0f8f8' d='M6 1h1v1h-1zM7 1h1v1h-1zM5 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1z'/%3E%3Cpath fill='%23789898' d='M8 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1z'/%3E%3C/svg%3E");
+  --field-bg: rgba(0, 0, 0, 0.35);
+  --field-border: 2px solid #e8ecf8;
+  --field-radius: 0;
+  --field-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.5);
+
+  /* the done gauge (styles.css), as Retro's */
+  --gauge-border: 2px solid #e8ecf8;
+  --gauge-track: #101438;
+  --gauge-fill: linear-gradient(#fff6a8, #ffd93a 50%, #e0a91f);
+  --gauge-easing: steps(6, end);
+
+  color-scheme: dark;
+  background: #06081a;
+}
+:root.terra body {
+  background: transparent;
+  text-shadow: 2px 2px 0 #000;
+}
+:root.terra input,
+:root.terra textarea,
+:root.terra select,
+:root.terra button {
+  text-shadow: inherit;
+}
+
+/* the window styles: each id's frame and fill, on <html> for the app and on the Settings swatches */
+:root.terra,
+:root.terra [data-win='classic'] {
+  --win-frame: url('/themes/terra/classic-frame.png');
+  --win-tile: url('/themes/terra/classic-tile.png');
+}
+:root.terra[data-win='iron'],
+:root.terra [data-win='iron'] {
+  --win-frame: url('/themes/terra/iron-frame.png');
+  --win-tile: url('/themes/terra/iron-tile.png');
+}
+:root.terra[data-win='marble'],
+:root.terra [data-win='marble'] {
+  --win-frame: url('/themes/terra/marble-frame.png');
+  --win-tile: url('/themes/terra/marble-tile.png');
+}
+:root.terra[data-win='oak'],
+:root.terra [data-win='oak'] {
+  --win-frame: url('/themes/terra/oak-frame.png');
+  --win-tile: url('/themes/terra/oak-tile.png');
+}
+:root.terra[data-win='granite'],
+:root.terra [data-win='granite'] {
+  --win-frame: url('/themes/terra/granite-frame.png');
+  --win-tile: url('/themes/terra/granite-tile.png');
+}
+:root.terra[data-win='earth'],
+:root.terra [data-win='earth'] {
+  --win-frame: url('/themes/terra/earth-frame.png');
+  --win-tile: url('/themes/terra/earth-tile.png');
+}
+:root.terra[data-win='forest'],
+:root.terra [data-win='forest'] {
+  --win-frame: url('/themes/terra/forest-frame.png');
+  --win-tile: url('/themes/terra/forest-tile.png');
+}
+:root.terra[data-win='moogle'],
+:root.terra [data-win='moogle'] {
+  --win-frame: url('/themes/terra/moogle-frame.png');
+  --win-tile: url('/themes/terra/moogle-tile.png');
+}
+
+/* window art stays sharp when drawn at 2× */
+:root.terra .sidebar,
+:root.terra .pane-header,
+:root.terra .quick-add,
+:root.terra .daily-quote,
+:root.terra .task-list,
+:root.terra .detail-pane,
+:root.terra .modal,
+:root.terra .undo-toast,
+:root.terra .day-gauge,
+:root.terra .sort-bar,
+:root.terra .win-swatch {
+  image-rendering: pixelated;
+}
+/* the glove is 16×12, a little wider than windows.css's cursor box */
+:root.terra .nav-item.active::before,
+:root.terra .task-row.selected::before,
+:root.terra .sort-bar .segmented button.on::before {
+  width: 16px;
+  height: 12px;
+  margin-top: -6px;
+}
+
+/* Settings: each window style as a small window of its own */
+:root.terra .win-swatch {
+  border: 6px solid transparent;
+  border-image: var(--win-frame) 8 / 12px / 0 repeat;
+  border-radius: 0;
+  background: var(--win-tile) 0 0 / 48px 48px;
+  color: #ffffff;
+}
+:root.terra .win-swatch.on {
+  outline-offset: 1px;
+}
+
+/* the pixel font, while Settings → Theme's font switch is on (.theme-font, theme.ts) */
+:root.terra.theme-font {
+  font-family: 'Final Fantasy 3/6', system-ui, sans-serif;
+  /* sizes snap so each of its 16 pixels per em covers whole screen pixels: fontPixels in THEMES,
+     html.crisp-font in styles.css */
+  /* one weight only: a synthesized bold would smear the pixels */
+  font-synthesis: none;
+}
+:root.terra.theme-font input,
+:root.terra.theme-font textarea,
+:root.terra.theme-font select,
+:root.terra.theme-font button {
+  font-family: inherit;
+  font-synthesis: inherit;
+}
+
+:root.terra .group-title,
+:root.terra .sort-bar::before {
+  color: var(--muted);
+}
+/* square checkboxes with a gold tick, as in the mockup */
+:root.terra .checkbox {
+  border-radius: 0;
+  border: 2px solid #e8ecf8;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: none;
+}
+:root.terra .checkbox.checked {
+  background: rgba(0, 0, 0, 0.35);
+  border-color: #e8ecf8;
+  color: var(--accent);
+}
+:root.terra .task-row.done .task-title {
+  color: #9aa4c8;
+}
+:root.terra .btn,
+:root.terra .segmented button.on {
+  text-shadow: none;
+}
+:root.terra .modal-backdrop {
+  background: rgba(2, 3, 12, 0.6);
+}
+:root.terra .toggle-mark {
+  text-shadow: none;
+  color: var(--accent);
+}
+
+/* scrollbars: a silver bevelled handle on a dark track, like the Classic frame */
+:root.terra ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+:root.terra ::-webkit-scrollbar-track {
+  background: #06081a;
+}
+:root.terra ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #c8e0e0, #80a0a0);
+  border: 2px solid #06081a;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.6), inset -1px -1px 0 rgba(0, 0, 0, 0.4);
+  min-height: 36px;
+}
+:root.terra ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #e0f0f0, #a0c0c0);
+}

@@ -1,0 +1,3294 @@
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f9;
+  --bg-hover: #eef0f4;
+  --border: #e3e6eb;
+  --text: #1c2026;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-soft: #eef0ff;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+  --ok: #059669;
+  --warn: #d97706;
+  --flag: #ea580c;
+  --radius: 10px;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* theme.ts sets .light / .dark (+ .black) on <html> and the accent variables inline */
+:root.dark {
+  --bg: #15171c;
+  --bg-soft: #1c1f26;
+  --bg-hover: #262a33;
+  --border: #2e333d;
+  --text: #e8eaee;
+  --muted: #9aa1ad;
+  --accent: #818cf8;
+  --accent-soft: #272a4a;
+  --accent-text: #11131a;
+  --danger: #f87171;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --flag: #fb923c;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+:root.black {
+  --bg: #000000;
+  --bg-soft: #0b0c0f;
+  --bg-hover: #1a1c21;
+  --border: #23262d;
+}
+
+/* before the script runs, don't flash white on a dark system */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not(.dark) {
+    background: #15171c;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: transparent;
+}
+
+input[type='checkbox'] {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.87rem;
+}
+
+.error {
+  color: var(--danger);
+  margin: 8px 0;
+}
+
+.ok {
+  color: var(--ok);
+  margin: 8px 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.row.wrap {
+  flex-wrap: wrap;
+}
+
+.row.spread {
+  justify-content: space-between;
+}
+
+.spacer {
+  flex: 1;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn.primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  background: var(--accent);
+}
+
+.btn.danger {
+  color: var(--danger);
+}
+
+.btn.small {
+  padding: 5px 10px;
+  font-size: 0.87rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.icon-btn.small {
+  width: 28px;
+  height: 28px;
+}
+
+.icon-btn.danger:hover {
+  color: var(--danger);
+}
+
+.link-btn {
+  display: block;
+  width: fit-content;
+  border: none;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  margin: 2px 0 14px;
+  font-size: 0.9rem;
+}
+
+.link-btn.inline {
+  display: inline;
+  margin: 0;
+  font-size: inherit;
+}
+
+.link-btn.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+/* ---------- gate screens ---------- */
+
+.gate {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--bg-soft);
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.card .btn.primary {
+  width: 100%;
+  padding: 11px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.brand h1 {
+  font-size: 1.6rem;
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.choice {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.choice:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.recovery-key {
+  display: block;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  word-break: break-all;
+  background: var(--bg-soft);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin: 12px 0 4px;
+  user-select: all;
+}
+
+/* ---------- layout ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: 100%;
+}
+
+.layout.has-detail {
+  grid-template-columns: 260px minmax(0, 1fr) minmax(340px, 420px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.sidebar {
+  background: var(--bg-soft);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px calc(10px + env(safe-area-inset-bottom));
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  color: var(--text);
+}
+
+.nav-item svg {
+  color: var(--muted);
+}
+
+.nav-item:hover {
+  background: var(--bg-hover);
+}
+
+.nav-item.active {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.nav-item.active svg {
+  color: var(--accent);
+}
+
+.nav-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-item.sortable,
+.task-row.sortable {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.task-row.sortable {
+  touch-action: pan-y; /* sideways swipes still reach the row (useRowSwipe) */
+}
+
+.nav-item.dragging {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+}
+
+/* a dragged task stays where it was, faded, while its copy follows the pointer (DragArea) */
+.task-row.dragging,
+.task-row.drag-source {
+  opacity: 0.35;
+}
+.drag-overlay {
+  position: relative;
+  margin: 0;
+  cursor: grabbing;
+}
+/* narrower on desktop, where it travels to the sidebar */
+@media (min-width: 721px) {
+  .drag-overlay {
+    max-width: 320px;
+  }
+}
+.drag-overlay .task-row {
+  background: var(--bg);
+  border-radius: var(--radius, 8px);
+  box-shadow: var(--shadow);
+  opacity: 0.95;
+}
+/* how many tasks are being carried, when they are several picked ones */
+.drag-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--accent-text, #fff);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+/* a sidebar item that would take the tasks held over it */
+.nav-item.drop-over {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item.sortable,
+  .task-row.sortable {
+    transition: none !important;
+  }
+}
+
+.grip {
+  align-self: center;
+  color: var(--muted);
+  opacity: 0.45;
+  display: flex;
+  cursor: grab;
+}
+
+.task-row:hover .grip {
+  opacity: 1;
+}
+
+.grip svg {
+  stroke-width: 3;
+}
+
+.sort-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0 20px 10px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: none;
+  background: var(--bg);
+  padding: 6px 12px;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--border);
+}
+
+.segmented button.on {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* the themes outgrow one row on a phone: rows that wrap and stretch to fill, the lines between
+   buttons drawn by the gaps */
+.segmented.theme-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: var(--border);
+}
+.segmented.theme-picker button {
+  flex: 1 0 auto;
+}
+.segmented.theme-picker button + button {
+  border-left: 0;
+}
+
+/* a theme's window styles (Settings → Theme): each button is drawn by the theme's CSS as a small
+   window in its style, from data-win */
+.win-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+}
+.win-swatch {
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.win-swatch.on {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+  .sort-bar {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+}
+
+.count {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* a list's icon, drawn in its color (ListIcon.tsx) */
+.list-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: -0.15em;
+}
+
+.list-icon.big {
+  margin-right: 10px;
+  vertical-align: -0.2em;
+}
+
+.nav-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 10px 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.lists {
+  flex: 1;
+}
+
+.new-list {
+  padding: 4px 6px;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+
+.sync-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+.sync-badge:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+
+.sync-badge:disabled {
+  opacity: 1;
+}
+
+.sync-badge.bad {
+  color: var(--danger);
+}
+
+/* ---------- task pane ---------- */
+
+.tasks-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  position: relative;
+  isolation: isolate; /* keeps .list-bg (z-index -1) inside the pane */
+}
+
+/* ---------- list themes and backgrounds ---------- */
+
+.tasks-pane.tinted {
+  background: linear-gradient(to bottom, var(--accent-soft), var(--bg) 260px);
+}
+
+.list-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* patterns, drawn from --list-color (the list's own color); stronger on dark backgrounds */
+.list-bg,
+.bg-tile {
+  --pattern-boost: 1;
+}
+
+:root.dark .list-bg,
+:root.dark .bg-tile {
+  --pattern-boost: 1.6;
+}
+
+.bg-wash {
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--list-color) calc(32% * var(--pattern-boost)), var(--bg)) 0%,
+    color-mix(in srgb, var(--list-color) calc(10% * var(--pattern-boost)), var(--bg)) 45%,
+    var(--bg) 90%
+  );
+}
+
+.bg-aurora {
+  background:
+    radial-gradient(60% 45% at 12% 0%, color-mix(in srgb, var(--list-color) calc(40% * var(--pattern-boost)), transparent), transparent 70%),
+    radial-gradient(45% 40% at 88% 8%, color-mix(in srgb, color-mix(in srgb, var(--list-color) calc(55% * var(--pattern-boost)), #22d3ee) 34%, transparent), transparent 70%),
+    radial-gradient(55% 45% at 60% 100%, color-mix(in srgb, color-mix(in srgb, var(--list-color) calc(55% * var(--pattern-boost)), #ec4899) 26%, transparent), transparent 70%),
+    var(--bg);
+}
+
+.bg-dusk {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--list-color) calc(36% * var(--pattern-boost)), var(--bg)) 0%,
+    color-mix(in srgb, color-mix(in srgb, var(--list-color) calc(45% * var(--pattern-boost)), #fb923c) 22%, var(--bg)) 40%,
+    var(--bg) 85%
+  );
+}
+
+.bg-dots {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--list-color) calc(38% * var(--pattern-boost)), transparent) 1.6px, transparent 2.2px) 0 0 / 22px 22px,
+    color-mix(in srgb, var(--list-color) calc(6% * var(--pattern-boost)), var(--bg));
+}
+
+.bg-lines {
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--list-color) calc(14% * var(--pattern-boost)), transparent) 0 2px, transparent 2px 16px),
+    color-mix(in srgb, var(--list-color) calc(5% * var(--pattern-boost)), var(--bg));
+}
+
+.list-bg.photo .photo-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.list-bg.photo .photo-img.blurred {
+  filter: blur(18px);
+  transform: scale(1.1);
+}
+
+.list-bg.photo .photo-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+
+/* on a photo, tasks sit on frosted cards and loose text gets a soft halo */
+.tasks-pane.photo-bg .task-row {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: none;
+  margin-bottom: 6px;
+  border-radius: 10px;
+}
+
+.tasks-pane.photo-bg .task-row:hover {
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+
+.tasks-pane.photo-bg .task-row.selected {
+  background: color-mix(in srgb, var(--accent-soft) 94%, transparent);
+}
+
+.tasks-pane.has-bg .quick-add {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.tasks-pane.photo-bg :is(.pane-header h1, .sort-bar > .muted, .group-title, .empty) {
+  text-shadow:
+    0 0 6px var(--bg),
+    0 0 16px var(--bg);
+}
+
+.tasks-pane.photo-bg .pane-header .icon-btn {
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+/* background picker in Edit list */
+.bg-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.bg-tile {
+  position: relative;
+  height: 56px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bg-tile.bg-dots {
+  background-size: 14px 14px, auto;
+}
+
+.bg-tile span {
+  width: 100%;
+  padding: 2px 4px;
+  font-size: 0.75rem;
+  text-align: left;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.bg-tile.none {
+  border-style: dashed;
+}
+
+.bg-tile.none span {
+  background: none;
+  color: var(--muted);
+}
+
+.bg-tile.photo:not([style]) {
+  background: var(--bg-soft);
+}
+
+.bg-tile.active {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.fade-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.fade-row input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+  padding: 0;
+  border: none;
+}
+
+.pane-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px 10px;
+  padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+.pane-header h1 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.quick-add {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 20px 10px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.quick-add:focus-within {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+
+.quick-add input {
+  border: none;
+  background: none;
+  padding: 12px 0;
+}
+
+.quick-add input:focus {
+  outline: none;
+}
+
+.quick-add {
+  flex-wrap: wrap;
+}
+
+.quick-add input {
+  flex: 1;
+  min-width: 0;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+}
+
+.quick-chips:empty {
+  display: none;
+}
+
+.quick-add.has-chips .quick-chips {
+  padding: 0 0 10px 28px; /* lines up with the text, past the + icon */
+  margin-top: -4px;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 2px 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.quick-chip > svg {
+  color: var(--accent);
+}
+
+.quick-chip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.quick-chip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+}
+
+.quick-chip button:hover {
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+  color: var(--text);
+}
+
+.task-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px calc(24px + env(safe-area-inset-bottom));
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+  margin-top: 60px;
+}
+
+.group-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding: 14px 8px 6px;
+  margin: 0;
+}
+
+.group-title.overdue {
+  color: var(--danger);
+}
+
+.group-title.toggle {
+  border: none;
+  background: none;
+  text-align: left;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.task-row:hover {
+  background: var(--bg-soft);
+}
+
+/* swiping a row (phone): right completes, left reschedules */
+.task-row {
+  position: relative;
+  touch-action: pan-y; /* sideways moves are ours, scrolling stays the browser's */
+}
+
+.task-list {
+  overflow-x: clip; /* a row slid sideways doesn't widen the page */
+}
+
+.tasks-pane.photo-bg .task-row.swiping,
+.task-row.swiping {
+  background: var(--bg);
+  border-radius: 0;
+}
+
+.swipe-action {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  background: #6b7280; /* grey until letting go would act */
+  transition: background-color 0.12s;
+}
+
+.swipe-action.reschedule {
+  justify-content: flex-end;
+}
+
+.swipe-action.complete.armed {
+  background: #1e7f46;
+}
+
+.swipe-action.reschedule.armed {
+  background: #a3540a;
+}
+
+/* Reschedule sheet */
+.reschedule-task {
+  margin: 0 0 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.reschedule-choices {
+  display: flex;
+  flex-direction: column;
+}
+
+.reschedule-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 4px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.reschedule-choice > span:first-child {
+  flex: 1;
+}
+
+.reschedule-choice.current > svg {
+  color: var(--accent);
+}
+
+.reschedule-choice:hover {
+  background: var(--bg-soft);
+}
+
+.reschedule-choice.pick input {
+  width: auto;
+}
+
+.reschedule-choice.remove {
+  color: var(--danger);
+  border-bottom: none;
+}
+
+.task-row.selected {
+  background: var(--accent-soft);
+}
+
+.checkbox {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--accent-text);
+}
+
+.checkbox:hover {
+  border-color: var(--accent);
+}
+
+/* In a task row, the circle answers taps on the whole strip around it (from the row's edge to the
+   title, most of the row's height), not just its 22px, so a near miss doesn't open the task.
+   It stays inside the row's padding, so it never reaches a neighbouring row. */
+.task-row > .checkbox {
+  position: relative;
+}
+.task-row > .checkbox::after {
+  content: '';
+  position: absolute;
+  /* measured from inside the 2px border: up to the row's edge, the gap and 1px short of the row's top and bottom */
+  top: -12px;
+  bottom: -12px;
+  left: -10px;
+  right: -14px;
+}
+
+.checkbox.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.task-title {
+  overflow-wrap: anywhere;
+}
+
+.task-row.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.task-meta:empty {
+  display: none;
+}
+
+.due.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.due.today {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.list-chip,
+.att-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.list-chip .list-icon {
+  margin-right: 1px;
+}
+
+/* ---------- banner ---------- */
+
+.banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 20px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 0.92rem;
+}
+
+.banner span {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ---------- detail pane ---------- */
+
+.detail-pane {
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg);
+}
+
+.detail-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 20px calc(24px + env(safe-area-inset-bottom));
+}
+
+.title-input {
+  font-size: 1.3rem;
+  font-weight: 600;
+  border: none;
+  padding: 6px 0;
+  resize: none;
+  margin-bottom: 12px;
+  field-sizing: content;
+}
+
+.title-input:focus {
+  outline: none;
+  border-bottom: 2px solid var(--accent);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0 12px;
+}
+
+.notes-input {
+  resize: vertical;
+  min-height: 120px;
+  field-sizing: content;
+}
+
+.attachments {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.thumb-img {
+  border: none;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.thumb.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.thumb.add:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.thumb.loading {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  /* Sideways swipes are ours (next/previous photo); the browser keeps vertical panning and pinch-zoom. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lightbox-slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease-out; /* springs back when a swipe is let go short */
+}
+
+.lightbox-slide.dragging {
+  transition: none;
+}
+
+.lightbox-slide.enter-next {
+  animation: lightbox-from-right 0.22s ease-out;
+}
+
+.lightbox-slide.enter-prev {
+  animation: lightbox-from-left 0.22s ease-out;
+}
+
+@keyframes lightbox-from-right {
+  from {
+    transform: translateX(40%);
+    opacity: 0;
+  }
+}
+
+@keyframes lightbox-from-left {
+  from {
+    transform: translateX(-40%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-slide {
+    transition: none;
+    animation: none !important;
+  }
+}
+
+.lightbox-count {
+  position: absolute;
+  top: calc(20px + env(safe-area-inset-top));
+  left: 16px;
+  margin: 0;
+  color: #fff;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+}
+
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.lightbox-nav.prev {
+  left: 12px;
+}
+
+.lightbox-nav.next {
+  right: 12px;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.lightbox img.blurred {
+  filter: blur(8px);
+  width: 60%;
+}
+
+.lightbox-msg {
+  position: absolute;
+  bottom: 40px;
+  color: #fff;
+}
+
+.lightbox-actions {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  display: flex;
+  gap: 4px;
+}
+
+.lightbox-actions .icon-btn {
+  color: #fff;
+}
+
+.lightbox-actions .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.file-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  text-align: center;
+}
+
+.file-ext {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: var(--muted);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+.file-ext.pdf {
+  background: #dc2626;
+}
+
+.file-name {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.file-size {
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.hint {
+  margin-top: 6px;
+}
+
+.detail-body.dragging {
+  outline: 2px dashed var(--accent);
+  outline-offset: -8px;
+  background: var(--accent-soft);
+}
+
+/* ---------- modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 16px 16px;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.modal-wide {
+  max-width: 640px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 6px 20px;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+}
+
+.modal-body {
+  padding: 6px 20px 20px;
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  padding: 0;
+}
+
+.swatch.active {
+  border-color: var(--text);
+}
+
+.swatch.custom {
+  position: relative;
+  cursor: pointer;
+  background: conic-gradient(#ef4444, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #ec4899, #ef4444);
+}
+
+/* the real color input covers the swatch, invisible, so a tap opens the system picker */
+.swatch.custom input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  overflow-x: auto;
+}
+
+.tab {
+  border: none;
+  background: none;
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.settings-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-section:last-of-type {
+  border-bottom: none;
+}
+
+.settings-section h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.settings-section p {
+  margin: 4px 0 10px;
+}
+
+.usage {
+  margin: 10px 0 12px;
+  font-size: 0.87rem;
+}
+
+.usage-label {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 5px;
+}
+
+.usage-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-hover);
+  overflow: hidden;
+}
+
+.usage-bar > div {
+  height: 100%;
+  min-width: 2px;
+  background: var(--accent);
+}
+
+.usage-bar > div.high {
+  background: var(--warn);
+}
+
+/* Which build this device runs, at the foot of every Settings tab. */
+.app-version {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+/* ---------- repeat ---------- */
+
+.repeat-icon {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.repeat-field > label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.repeat-field > label > span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.repeat-custom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-soft);
+}
+
+.repeat-custom .row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.repeat-custom input[type='number'] {
+  width: 5em;
+}
+
+.repeat-custom select {
+  width: auto;
+}
+
+.weekday-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.weekday-picks button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.weekday-picks button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.repeat-hint {
+  margin: 6px 0 0;
+}
+
+/* ---------- subtasks ---------- */
+
+.subtask-progress {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.subtask-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.subtask {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  border-radius: 6px;
+  background: var(--bg);
+}
+
+.subtask.dragging {
+  position: relative;
+  z-index: 2;
+  box-shadow: var(--shadow);
+}
+
+.subtask .grip {
+  opacity: 0.5;
+  cursor: grab;
+  touch-action: none;
+  display: inline-flex;
+}
+
+.subtask input {
+  flex: 1;
+  border: none;
+  background: none;
+  padding: 6px 4px;
+  min-width: 0;
+}
+
+.subtask input:focus {
+  outline: none;
+  background: var(--bg-soft);
+}
+
+.subtask.done input {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.checkbox.small {
+  width: 18px;
+  height: 18px;
+  margin-top: 0;
+}
+
+.subtask-remove {
+  opacity: 0;
+}
+
+.subtask:hover .subtask-remove,
+.subtask:focus-within .subtask-remove {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .subtask-remove {
+    opacity: 0.6;
+  }
+}
+
+.subtask-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+.subtask-add input {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+  padding: 6px 4px;
+}
+
+.subtask-add input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.subtask-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.subtask-count.all {
+  color: var(--ok);
+}
+
+/* ---------- search ---------- */
+
+.sidebar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.sidebar-search:focus-within {
+  border-color: var(--accent);
+}
+
+.sidebar-search input,
+.search-bar input {
+  border: none;
+  background: none;
+  padding: 7px 0;
+  min-width: 0;
+}
+
+.sidebar-search input:focus,
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-btn,
+.search-bar {
+  display: none;
+}
+
+.search-count {
+  margin-left: 12px;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.search-bar input::-webkit-search-cancel-button {
+  display: none; /* it has its own clear button */
+}
+
+mark {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.task-snippet {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.group-title.with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.matched-file {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- menus ---------- */
+
+/* Where the browser lets a page draw its own menus (Chromium 135+), open dropdowns take the
+   theme's colors, font and, in windowed themes, window art (windows.css). Elsewhere they stay the
+   system's. Inside @supports, so browsers that don't know ::picker() keep the rest of the sheet. */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  /* a thin chevron, like the app's other icons, in place of the browser's solid triangle */
+  select::picker-icon {
+    content: '';
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    flex: none;
+    background: var(--muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.15s;
+  }
+  select:open::picker-icon {
+    rotate: 180deg;
+  }
+  ::picker(select) {
+    margin: 4px 0;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+  }
+  option {
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+  }
+  option:hover,
+  option:focus-visible {
+    background: var(--bg-hover);
+    outline: none;
+  }
+  option:checked {
+    color: var(--accent);
+  }
+  /* section headings in the task panel's List menu */
+  optgroup {
+    padding-top: 6px;
+    color: var(--muted);
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  optgroup option {
+    color: var(--text);
+    font-size: 1.25em;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  optgroup option:checked {
+    color: var(--accent);
+  }
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1000px) {
+  .layout.has-detail {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+  .detail-pane {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    border-left: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .layout,
+  .layout.has-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .menu-btn {
+    display: inline-flex;
+    margin-left: -8px;
+  }
+  /* phones: search is a button in the top bar and a box on its own screen */
+  .sidebar-search,
+  .pane-header .search-title {
+    display: none;
+  }
+  .search-btn {
+    display: inline-flex;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+    margin-left: -8px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .sidebar.open {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: rgba(15, 23, 42, 0.4);
+  }
+  .pane-header {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .quick-add {
+    margin-left: 14px;
+    margin-right: 14px;
+  }
+  .task-scroll {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .modal-backdrop {
+    padding: 0;
+  }
+  .modal {
+    min-height: 100%;
+    border-radius: 0;
+    border: none;
+  }
+  .modal-backdrop.sheet {
+    align-items: flex-end;
+  }
+  .modal.sheet {
+    min-height: 0;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheet-up 0.2s ease-out;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.sheet {
+    animation: none;
+  }
+}
+
+/* important flag */
+.flag-btn.on {
+  color: var(--flag);
+}
+
+.flag-btn.on svg {
+  fill: currentColor;
+}
+
+.task-row .flag-btn {
+  width: 32px;
+  height: 32px;
+  margin: -5px -4px -5px 0;
+}
+
+/* an unflagged row's flag stays faint until hovered (always faintly there, for touch) */
+.task-row .flag-btn:not(.on) {
+  opacity: 0.35;
+}
+
+.task-row:hover .flag-btn,
+.task-row .flag-btn:focus-visible {
+  opacity: 1;
+}
+
+.task-row .flag-btn:hover {
+  background: none;
+}
+
+/* Settings → Reminders: steps for adding the server key in Cloudflare */
+.setup-steps {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.setup-steps ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+
+.setup-steps p {
+  margin: 4px 0;
+}
+
+/* the Undo message, at the bottom of the screen */
+.undo-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.undo-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(560px, calc(100vw - 24px));
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--radius);
+  background: #23262d;
+  color: #f1f3f6;
+  box-shadow: var(--shadow);
+  animation: undo-in 0.18s ease-out;
+}
+
+:root.dark .undo-toast {
+  background: #e8eaee;
+  color: #15171c;
+}
+
+.undo-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.undo-btn {
+  border: none;
+  background: none;
+  color: #a5b4fc;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+:root.dark .undo-btn {
+  color: #4338ca;
+}
+
+.undo-btn:hover {
+  background: rgba(127, 127, 127, 0.18);
+}
+
+.undo-toast .icon-btn {
+  color: inherit;
+  opacity: 0.7;
+}
+
+@keyframes undo-in {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .undo-toast {
+    animation: none;
+  }
+}
+
+/* Trash */
+.trash-note {
+  padding: 0 20px 8px;
+  margin: 0;
+}
+
+.trash-row {
+  cursor: default;
+  align-items: center;
+}
+
+.trash-row .task-title .list-icon {
+  margin-right: 8px;
+}
+
+/* Shared (SharedView.tsx): a row opens its list */
+.shared-list-row {
+  cursor: pointer;
+}
+
+/* the sidebar's mark on a shared list, just before its count */
+.shared-mark-nav {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Share to Todo */
+.share-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.share-files li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.share-files .share-file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.share-files li.too-big .share-file-name,
+.share-files li.too-big .muted {
+  color: var(--danger);
+}
+
+/* Settings → Backups: importing from Microsoft To Do */
+.import-lists {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.import-progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.import-current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+code.break {
+  word-break: break-all;
+}
+
+/* sidebar sections (Personal, Work…): a heading that folds its lists away */
+.nav-section > span {
+  flex: 1;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  border-radius: 8px;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.section-head.dragging {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+
+.section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 7px 6px 7px 8px;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.section-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.section-chevron {
+  display: inline-flex;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+}
+
+.section-chevron.open {
+  transform: rotate(90deg);
+}
+
+/* the pencil shows on hover with a mouse, and always on touch screens */
+.section-edit {
+  opacity: 0;
+}
+
+.section-head:hover .section-edit,
+.section-edit:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .section-edit {
+    opacity: 1;
+  }
+}
+
+.nav-item.in-section {
+  padding-left: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-chevron {
+    transition: none;
+  }
+}
+
+/* a segmented choice inside a form field keeps its natural width */
+.field > .segmented {
+  align-self: flex-start;
+}
+
+/* Edit list: choosing the list's icon */
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 4px;
+}
+
+.icon-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+}
+
+.icon-grid button:hover {
+  background: var(--bg-hover);
+}
+
+.icon-grid button.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.icon-grid button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* picking several tasks */
+.pick-header h1 {
+  font-size: 1.15rem;
+}
+
+.pick-all {
+  margin-left: auto;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 8px;
+  border-radius: 8px;
+}
+
+.pick-all:hover {
+  background: var(--bg-soft);
+}
+
+.task-row.picking {
+  user-select: none; /* Shift-click picks a range rather than selecting text */
+}
+
+@media (pointer: coarse) {
+  /* a long press on a task starts picking; it mustn't also select text or open a menu */
+  .task-row {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.tasks-pane.photo-bg .task-row.picked,
+.task-row.picked {
+  background: var(--accent-soft);
+}
+
+.checkbox.pick {
+  border-radius: 6px;
+}
+
+.checkbox.pick.checked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.pick-bar {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.pick-bar button {
+  flex: 1;
+  max-width: 120px;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.pick-bar button:hover:not(:disabled) {
+  background: var(--bg-soft);
+}
+
+.pick-bar button:disabled {
+  opacity: 0.45;
+}
+
+.pick-bar button.danger {
+  color: var(--danger);
+}
+
+.move-section {
+  margin: 14px 4px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.move-choice > span {
+  flex: 1;
+}
+
+.move-choice:disabled {
+  cursor: default;
+  color: var(--muted);
+}
+
+/* My Day */
+.pane-header h1 .h1-sub {
+  margin-left: 10px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myday-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+}
+
+.myday-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.myday-toggle > span:first-of-type {
+  flex: 1;
+}
+
+.myday-toggle.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.myday-toggle:hover {
+  background: var(--bg-hover);
+}
+
+.suggest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--border);
+}
+
+.suggest-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.suggest-title {
+  overflow-wrap: anywhere;
+}
+
+.suggest-main .muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---------- All done (My Day and Today) ---------- */
+.all-done {
+  text-align: center;
+  margin-top: 56px;
+  color: var(--muted);
+}
+.all-done-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.all-done-mark svg {
+  width: 32px;
+  height: 32px;
+}
+.all-done.fresh .all-done-mark {
+  animation: all-done-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.all-done h2 {
+  color: var(--text);
+  font-size: 1.15rem;
+  margin: 0 0 4px;
+}
+.all-done p {
+  margin: 0;
+}
+@keyframes all-done-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.confetti span {
+  position: absolute;
+  top: -20px;
+  opacity: 0;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.5, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 70vh) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .all-done.fresh .all-done-mark {
+    animation: none;
+  }
+}
+
+/* ---------- notes lists ---------- */
+.note-mark {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+.check-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+.check-field input {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+.check-field .muted {
+  display: block;
+  margin-top: 2px;
+}
+.note-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* the daily quote at the top of My Day (DailyQuote.tsx) */
+.daily-quote {
+  position: relative;
+  margin: 4px 0 14px;
+  padding: 14px 44px 12px 46px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+}
+.daily-quote-mark {
+  position: absolute;
+  left: 12px;
+  top: 2px;
+  font: 700 2.6rem/1 Georgia, 'Times New Roman', serif;
+  color: var(--accent);
+}
+.daily-quote blockquote {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text);
+}
+.daily-quote figcaption {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.daily-quote-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: var(--muted);
+}
+
+/* a field with its own × to clear it (date and time in the task panel) */
+.field > .input-clear {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: inherit;
+  font-weight: normal;
+  color: inherit;
+}
+.input-clear > input {
+  flex: 1;
+  min-width: 0;
+}
+.input-clear > .icon-btn {
+  flex: none;
+  color: var(--muted);
+}
+.daily-quote-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.daily-quote-link:hover blockquote,
+.daily-quote-link:focus-visible blockquote {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* ---------- All done celebrations besides confetti (Celebration.tsx) ---------- */
+/* fonts bundled with the app (SIL Open Font License, from Google Fonts), loaded only when shown */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('./assets/fonts/press-start-2p.woff2') format('woff2');
+  font-display: swap;
+}
+.fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.fx > div,
+.fx-shake > div {
+  position: absolute;
+}
+.fx-shake {
+  inset: 0;
+}
+/* a column where the list was: as wide as a phone, centred on wider screens */
+.fx-stage {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 420px);
+  margin-left: max(-50%, -210px);
+}
+.fx-stage > div {
+  position: absolute;
+}
+/* the pane darkens while a celebration plays over it (its length is set inline: until "All done") */
+.fx-dim {
+  inset: 0;
+  background: rgba(4, 6, 14, 0.62);
+  opacity: 0;
+  animation: fx-dim 3s both;
+}
+@keyframes fx-dim { 0% { opacity: 0; } 10%, 82% { opacity: 1; } 100% { opacity: 0; } }
+/* the tasks just completed, drawn as the theme's own rows (Ghosts in Celebration.tsx); a plain
+   theme's list has no background of its own, so they get a card to stand out from the dark */
+.fx-ghosts {
+  top: 126px;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  overflow: visible; /* rows slashed apart or blown away fly out of it */
+}
+.fx-row {
+  align-items: center;
+  padding: 16px 12px;
+  cursor: default;
+}
+.fx-row:hover {
+  background: none;
+}
+.fx-row .checkbox {
+  margin-top: 0;
+}
+.fx-row .task-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@keyframes fx-shake { 0%, 100% { transform: none; } 25% { transform: translate(-6px, 3px); } 50% { transform: translate(6px, -3px); } 75% { transform: translate(-4px, -2px); } }
+
+/* suplex: Sabin from the owner's sprite sheet (16×24 frames, drawn at 5×) */
+.fx-suplex-shake { animation: fx-shake 0.35s 1.9s 1; }
+.fx-slammed { border-radius: 12px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18); overflow: hidden; opacity: 0; animation: fx-suplex 1.3s 1.1s both; }
+.fx-menu {
+  top: 12px; left: 16px; right: 16px; padding: 14px 16px; border-radius: 8px; border: 3px solid #e8ecf5;
+  background: linear-gradient(#3550c8, #18256e); color: #fff; font-family: 'Press Start 2P', monospace; font-size: 15px;
+  box-shadow: 0 4px 0 #0b1238; opacity: 0; animation: fx-menu 2.4s 0.45s both;
+}
+.fx-sabin {
+  top: 490px; right: 40px; width: 80px; height: 120px;
+  background: url('/celebrate/sabin.png') no-repeat; background-size: 640px 720px; image-rendering: pixelated;
+  opacity: 0; animation: fx-brawl 2.5s 0.5s both, fx-frames 2.5s 0.5s both steps(1, end);
+}
+.fx-puff { top: 660px; width: 90px; height: 50px; border-radius: 50%; background: color-mix(in srgb, var(--muted) 45%, var(--bg)); opacity: 0; animation: fx-dust 0.75s both; }
+.fx-damage {
+  top: 470px; left: 0; right: 0; text-align: center; font-family: 'Press Start 2P', monospace; font-size: 40px; color: #fff;
+  text-shadow: 3px 3px 0 #111827, -2px -2px 0 #111827, 2px -2px 0 #111827, -2px 2px 0 #111827;
+  opacity: 0; animation: fx-damage 1s 2s both;
+}
+@keyframes fx-menu { 0% { transform: translateY(-90px); opacity: 1; } 12%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(-90px); opacity: 1; } }
+@keyframes fx-brawl { 0% { transform: translateX(220px); opacity: 1; } 12% { transform: none; opacity: 1; } 18% { transform: translateY(8px) scaleY(0.92); opacity: 1; } 25% { transform: translate(-150px, -300px); opacity: 1; } 45% { transform: translate(-120px, -400px) rotate(-170deg); opacity: 1; } 60% { transform: translate(-140px, 40px) rotate(-360deg); opacity: 1; } 66% { transform: translate(-140px, 40px) scaleY(0.9); opacity: 1; } 86% { transform: translate(-140px, 40px); opacity: 1; } 100% { transform: translate(260px, 40px); opacity: 1; } }
+@keyframes fx-frames { 0% { background-position: 0 -120px; } 12% { background-position: -480px -240px; } 60% { background-position: -80px -360px; } 86%, 100% { background-position: -480px 0; } }
+@keyframes fx-suplex { 0% { transform: none; opacity: 1; } 15% { transform: translateY(-34px); opacity: 1; } 42% { transform: translate(40px, -150px) rotate(-100deg); opacity: 1; } 60% { transform: translate(30px, 350px) rotate(-180deg) scaleY(0.9); opacity: 1; } 86% { transform: translate(30px, 350px) rotate(-180deg); opacity: 1; } 100% { transform: translate(30px, 350px) rotate(-180deg); opacity: 0; } }
+@keyframes fx-dust { 0% { transform: scale(0.2); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes fx-damage { 0% { transform: translateY(10px); opacity: 0; } 15% { transform: translateY(-26px); opacity: 1; } 30% { transform: none; opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+/* "All done for today" waits for the effect to finish */
+.all-done.fresh.after-fx { animation: all-done-in 0.5s var(--done-delay) both; }
+.all-done.fresh.after-fx .all-done-mark { animation-delay: var(--done-delay); animation-fill-mode: both; }
+@keyframes all-done-in { from { opacity: 0; transform: translateY(16px) scale(0.95); } }
+@media (prefers-reduced-motion: reduce) {
+  .fx { display: none; }
+  .all-done.fresh.after-fx { animation: none; }
+}
+
+/* Scrollbars, for Windows (phones draw their own overlay bars). A slim rounded handle on a clear
+   track, tinted with the accent in use (resolved per element, so it follows list colors); Black
+   keeps it near-black; styled themes can have their own (src/themes). Only the ::-webkit-scrollbar
+   pseudo-elements: setting scrollbar-width or scrollbar-color would make Chromium ignore them. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  border: 4px solid transparent;
+  background-clip: padding-box;
+  background-color: var(--scroll-thumb, color-mix(in srgb, var(--accent) var(--scroll-mix, 40%), transparent));
+  min-height: 40px;
+}
+::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background-color: var(--scroll-thumb-hover, var(--accent));
+}
+/* a dark ground needs more of the accent for the handle to show */
+:root.dark {
+  --scroll-mix: 65%;
+}
+:root.black {
+  --scroll-thumb: #2c2c2c;
+  --scroll-thumb-hover: #4a4a4a;
+}
+
+/* My Day and Today: how much of the day is done, as a gauge (styled themes with gauge: true) */
+.day-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+}
+.day-gauge-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+.day-gauge-label b {
+  font-weight: 400;
+  color: var(--text);
+}
+.day-gauge-label b span {
+  color: var(--accent);
+}
+.day-gauge-bar {
+  height: 12px;
+  border: var(--gauge-border, 2px solid var(--border));
+  border-radius: 8px;
+  background: var(--gauge-track, var(--bg));
+  overflow: hidden;
+}
+.day-gauge-bar span {
+  display: block;
+  height: 100%;
+  background: var(--gauge-fill, var(--accent));
+  transition: width 0.4s var(--gauge-easing, ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-gauge-bar span {
+    transition: none;
+  }
+}
+
+/* ---------- Stats (StatsView.tsx) ---------- */
+
+.stats-period {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px 12px;
+}
+
+.stats-period-label {
+  min-width: 9em;
+  text-align: center;
+  font-weight: 600;
+}
+
+.stats-next svg {
+  transform: scaleX(-1);
+}
+
+.stats-period .segmented {
+  margin-left: auto;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-soft);
+  min-width: 0;
+}
+
+.stat-num {
+  font-size: 1.7rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-weight: 600;
+}
+
+.stat-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stat-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 170px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.stat-bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.stat-bar-track {
+  flex: 1;
+  width: 100%;
+  max-width: 44px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.stat-bar-fill {
+  display: block;
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--gauge-fill, var(--accent));
+}
+
+.stat-bar-count,
+.stat-bar-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stat-bar-count {
+  min-height: 1.2em;
+}
+
+.stat-row {
+  align-items: center;
+}
+
+.stat-flame {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.stat-flame.lit {
+  color: var(--accent);
+}
+
+.stat-streak-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.stat-streak-side b {
+  font-weight: 600;
+}
+
+.stat-streak-side span {
+  color: var(--muted);
+}
+
+.stat-lists {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 6px 8px;
+}
+
+.stat-lists li {
+  display: grid;
+  grid-template-columns: minmax(6em, 30%) 1fr 2.5em;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+}
+
+.stat-list-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-list-bar span {
+  display: block;
+  height: 10px;
+  min-width: 4px;
+  border-radius: 5px;
+  background: var(--bar);
+}
+
+.stat-lists .count {
+  text-align: right;
+}
+
+.stat-day {
+  text-transform: none;
+}
+
+.stats-scroll > .group-title:first-of-type {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .stat-cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .stat-card {
+    flex: 0 0 42%;
+    scroll-snap-align: start;
+  }
+  .stat-num {
+    font-size: 1.4rem;
+  }
+  .stats-period-label {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+/* ---------- shared list page (/shared, SharedListPage.tsx) ---------- */
+
+.shared-page {
+  box-sizing: border-box;
+  max-width: 680px;
+  height: 100%;
+  overflow-y: auto;
+  margin: 0 auto;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+}
+
+.shared-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.shared-header h1 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.shared-row {
+  cursor: default;
+}
+
+.shared-row:hover {
+  background: none;
+}
+
+.shared-mark {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 7px 6px 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.shared-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
+
+.shared-row .repeat-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shared-notes {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.shared-subtasks {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.shared-subtasks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  overflow-wrap: anywhere;
+}
+
+.shared-subtasks li.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.shared-box {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
+}
+
+.shared-subtasks li.done .shared-box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.shared-footer {
+  display: block;
+  margin-top: 24px;
+}
+
+.shared-footer svg {
+  vertical-align: -2px;
+}
+
+.shared-error {
+  margin-top: 15vh;
+  text-align: center;
+}
+
+.share-btn.on {
+  color: var(--accent);
+}
+
+.share-link {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+
+/* ---------- crisp pixel fonts (html.crisp-font: a theme's fontPixels, theme.ts) ---------- */
+/* A pixel font is sharp only where each of its pixels covers whole screen pixels. CSS can't round
+   an element's own size, so text takes one of three sizes worked out for this screen
+   (crispFontSizes): small, body and title, by the roles below; everything else inherits its
+   parent's, so text inside a small label stays small. */
+:root.crisp-font body {
+  font-size: var(--crisp-body) !important;
+  font-size-adjust: none !important;
+}
+:root.crisp-font body * {
+  font-size: inherit !important;
+  font-size-adjust: none !important;
+}
+:root.crisp-font .brand h1,
+:root.crisp-font .pane-header h1,
+:root.crisp-font .title-input,
+:root.crisp-font .card h2,
+:root.crisp-font .modal-header h2,
+:root.crisp-font .pick-header h1,
+:root.crisp-font .all-done h2,
+:root.crisp-font .stat-num,
+:root.crisp-font .shared-header h1 {
+  font-size: var(--crisp-title) !important;
+}
+:root.crisp-font .pane-header h1 .h1-sub,
+:root.crisp-font .field > span,
+:root.crisp-font .sync-badge,
+:root.crisp-font .repeat-field > label > span,
+:root.crisp-font .task-snippet,
+:root.crisp-font .quick-chip,
+:root.crisp-font .task-meta,
+:root.crisp-font .daily-quote figcaption,
+:root.crisp-font .count,
+:root.crisp-font .group-title,
+:root.crisp-font .weekday-picks button,
+:root.crisp-font .day-gauge,
+:root.crisp-font .nav-section,
+:root.crisp-font .pick-bar button,
+:root.crisp-font .move-section,
+:root.crisp-font .bg-tile span,
+:root.crisp-font .file-ext,
+:root.crisp-font .file-name,
+:root.crisp-font .file-size,
+:root.crisp-font .app-version,
+:root.crisp-font .stat-sub,
+:root.crisp-font .stat-bar-count,
+:root.crisp-font .stat-bar-label,
+:root.crisp-font .stat-streak-side,
+:root.crisp-font .shared-notes,
+:root.crisp-font .shared-subtasks,
+:root.crisp-font .shared-footer,
+:root.crisp-font input[type='date'],
+:root.crisp-font input[type='time'] {
+  font-size: var(--crisp-small) !important;
+}

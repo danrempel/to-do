@@ -1,0 +1,11 @@
+<!-- The notification badge (Android status bar): the app icon's checklist, white on transparent,
+     since Android uses only the shape; drawn bolder than the icon to read at status-bar size.
+     public/badge-96.png is rendered from this. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="121 109 272 272">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M146 186l26 26 44-50" stroke-width="32"/>
+    <path d="M254 186h108M254 256h108M254 326h108" stroke-width="34"/>
+  </g>
+  <circle cx="181" cy="256" r="21" fill="#ffffff"/>
+  <circle cx="181" cy="326" r="21" fill="#ffffff"/>
+</svg>

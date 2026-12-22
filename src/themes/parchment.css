@@ -1,0 +1,143 @@
+/*
+ * Parchment: an original look after strategy-RPG menus. Cream parchment windows with a dark
+ * brown frame and a light inner rule, over a ground of stone tiles; the Altima pixel font
+ * (src/assets/fonts/LICENSE.md), a white pointing-hand cursor and a green gauge. Its features
+ * (own deep blue accent, windows, gauge) are in THEMES (theme.ts); the shared window layout is
+ * windows.css, shaped by the variables here.
+ *
+ * A light theme (dark: false): its --bg is the parchment, so dialogs, menus and the accent's
+ * contrast all work on it; the stone ground is only the page behind the windows.
+ */
+@font-face {
+  font-family: 'Altima';
+  src: url('../assets/fonts/altima.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root.parchment {
+  --bg: #e9dbb3;
+  --bg-soft: #e9dbb3;
+  --bg-hover: #dccb9c;
+  --border: #b49e70;
+  --text: #3a2e1c;
+  --muted: #5e4c2d;
+  --danger: #952b18;
+  --ok: #345a17;
+  --warn: #734a00;
+  --flag: #93400f;
+  --radius: 5px;
+  --shadow: 0 0 0 1px #2a2014, 0 6px 14px rgba(20, 16, 8, 0.45);
+
+  /* windows.css */
+  --win: linear-gradient(180deg, #f3e9cb 0%, #eadcb4 55%, #e0cfa2 100%);
+  --win-border: 2px solid #2a2014;
+  --win-radius: 6px;
+  --win-edge: inset 0 0 0 1px #fbf5e2, inset 0 0 0 2px #b49e70, 0 3px 0 rgba(20, 16, 8, 0.35);
+  --win-rule: 1px dotted rgba(74, 58, 34, 0.35);
+  --win-hover: rgba(122, 92, 40, 0.12);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -2 14 14' shape-rendering='crispEdges'%3E%3Cpath fill='%232a2014' d='M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM1 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM0 2h1v1h-1zM13 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1z'/%3E%3Cpath fill='%23fff' d='M2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1z'/%3E%3Cpath fill='%23b9b2a4' d='M7 3h1v1h-1zM7 5h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z'/%3E%3C/svg%3E");
+  --field-bg: #f8f1dc;
+  --field-border: 1px solid #8c7550;
+  --field-radius: 3px;
+  --field-shadow: inset 1px 1px 0 rgba(74, 58, 34, 0.25);
+
+  /* the done gauge (styles.css): a green bar, yellow at the top */
+  --gauge-border: 2px solid #2a2014;
+  --gauge-track: #3a2e1c;
+  --gauge-fill: linear-gradient(#f1f7a6, #b7d84a 50%, #6c9628);
+  --gauge-easing: steps(8, end);
+
+  color-scheme: light;
+  /* stone tiles laid on the diagonal */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M24 0.5L47.5 12 24 23.5 0.5 12z' fill='%235a6152' stroke='%2341473b'/%3E%3Cpath d='M24 2.5L43 12' stroke='%236a7261' fill='none'/%3E%3C/svg%3E")
+      0 0 / 48px 24px,
+    #4b5145;
+}
+:root.parchment body {
+  background: transparent;
+  text-shadow: 1px 1px 0 rgba(255, 250, 232, 0.55);
+}
+:root.parchment input,
+:root.parchment textarea,
+:root.parchment select,
+:root.parchment button {
+  text-shadow: inherit;
+}
+
+/* the pixel font, while Settings → Theme's font switch is on (.theme-font, theme.ts) */
+:root.parchment.theme-font {
+  font-family: 'Altima', Georgia, serif;
+  /* sizes come from crisp-font (styles.css), whole screen pixels per font pixel */
+  /* Altima has one weight: a synthesized bold smears its pixels, so bold text stays regular */
+  font-synthesis: none;
+}
+:root.parchment.theme-font input,
+:root.parchment.theme-font textarea,
+:root.parchment.theme-font select,
+:root.parchment.theme-font button {
+  font-family: inherit;
+  font-synthesis: inherit;
+}
+
+/* section titles sit on the stone, as small tabs like a window's label */
+:root.parchment .group-title {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 6px 8px;
+  padding: 2px 10px 1px;
+  background: linear-gradient(#d8c48f, #c4ad74);
+  border: 2px solid #2a2014;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #efe2b8;
+  color: var(--text);
+  font-weight: 400;
+}
+:root.parchment .sort-bar::before {
+  color: var(--muted);
+}
+
+/* square, slightly sunken checkboxes with a blue tick */
+:root.parchment .checkbox {
+  border-radius: 2px;
+  border: 2px solid #5e4c2d;
+  background: #f8f1dc;
+  box-shadow: inset 1px 1px 0 rgba(74, 58, 34, 0.25);
+}
+:root.parchment .checkbox.checked {
+  background: #f8f1dc;
+  border-color: #5e4c2d;
+  color: var(--accent);
+}
+:root.parchment .task-row.done .task-title {
+  color: #85734f;
+}
+:root.parchment .btn,
+:root.parchment .segmented button.on {
+  text-shadow: none;
+}
+:root.parchment .modal-backdrop {
+  background: rgba(20, 16, 8, 0.5);
+}
+:root.parchment .toggle-mark {
+  color: var(--accent);
+}
+
+/* scrollbars: a parchment handle with a dark frame on a dark brown track */
+:root.parchment ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+:root.parchment ::-webkit-scrollbar-track {
+  background: #3a2e1c;
+}
+:root.parchment ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #f3e9cb, #d8c48f);
+  border: 2px solid #2a2014;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #fbf5e2;
+  min-height: 36px;
+}
+:root.parchment ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #fbf5e2, #e4d3a2);
+}

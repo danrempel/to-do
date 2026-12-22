@@ -1,0 +1,153 @@
+/*
+ * Retro: an original 16-bit RPG look. Its features (own yellow accent, windows, gauge, sounds)
+ * are in THEMES (theme.ts); the shared window layout is windows.css, shaped by the variables here.
+ */
+:root.retro {
+  --bg: #0b1236;
+  --bg-soft: #16247a;
+  --bg-hover: #24379e;
+  --border: #4b5cb8;
+  --text: #f4f6ff;
+  --muted: #b9c6ff;
+  --danger: #ff9d8a;
+  --ok: #7dffa8;
+  --warn: #ffe45c;
+  --flag: #ff9d5c;
+  --radius: 10px;
+  --shadow: 0 0 0 2px #0a1340, 0 6px 0 rgba(0, 0, 0, 0.35);
+
+  /* windows.css */
+  --win: linear-gradient(180deg, #3155d4 0%, #1c31a0 50%, #111e6a 100%);
+  --win-border: 3px solid #e2e8f6;
+  --win-radius: 10px;
+  --win-edge: 0 0 0 2px #0a1340, inset 0 0 0 2px #8098ea;
+  --win-rule: 2px dotted rgba(226, 232, 246, 0.25);
+  --win-hover: rgba(255, 255, 255, 0.08);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M0 0h4v2h2v2h2v2h2v2H8v2H6v2H4v2H0z' fill='%230a1340'/%3E%3Cpath d='M2 2h2v2h2v2h2v2H6v2H4v2H2z' fill='%23fff'/%3E%3C/svg%3E");
+  --field-bg: #0d1850;
+  --field-border: 2px solid #8098ea;
+  --field-radius: 6px;
+  --field-shadow: inset 2px 2px 0 #07103a;
+
+  /* the done gauge (styles.css) */
+  --gauge-border: 2px solid #e2e8f6;
+  --gauge-track: #0d1850;
+  --gauge-fill: linear-gradient(#fff6a8, #ffd93a 50%, #e0a91f);
+  --gauge-easing: steps(6, end);
+
+  color-scheme: dark;
+  background: radial-gradient(circle, #16205a 1px, transparent 1.5px) 0 0 / 6px 6px, #0b1236;
+}
+:root.retro body {
+  background: transparent;
+  text-shadow: 2px 2px 0 #0a1340;
+}
+:root.retro input,
+:root.retro textarea,
+:root.retro select,
+:root.retro button {
+  text-shadow: inherit;
+}
+
+/* the pixel font, while Settings → Theme's font switch is on (.theme-font, theme.ts) */
+:root.retro.theme-font {
+  font-family: 'Press Start 2P', ui-monospace, monospace;
+  line-height: 1.8;
+}
+:root.retro.theme-font input,
+:root.retro.theme-font textarea,
+:root.retro.theme-font select,
+:root.retro.theme-font button {
+  font-family: inherit;
+}
+/* sizes come from crisp-font (styles.css), whole screen pixels per font pixel */
+:root.retro.theme-font .pane-header h1,
+:root.retro.theme-font .group-title {
+  font-weight: 400;
+}
+
+/* the pixel font is wide: tighter padding where space is short */
+:root.retro.theme-font input[type='date'],
+:root.retro.theme-font input[type='time'] {
+  padding-left: 8px;
+  padding-right: 4px;
+}
+:root.retro.theme-font .segmented button {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+/* square bevelled checkboxes with a yellow tick */
+:root.retro .checkbox {
+  border-radius: 3px;
+  border: 2px solid #e2e8f6;
+  background: #0d1850;
+  box-shadow: inset 2px 2px 0 #07103a;
+}
+:root.retro .checkbox.checked {
+  background: #0d1850;
+  border-color: #e2e8f6;
+  color: var(--accent);
+}
+:root.retro .task-row.done .task-title {
+  color: #8f9cd8;
+}
+:root.retro .btn,
+:root.retro .segmented button.on {
+  text-shadow: none;
+}
+:root.retro .modal-backdrop {
+  background: rgba(5, 9, 34, 0.6);
+}
+
+:root.retro .toggle-mark {
+  text-shadow: none;
+  color: var(--accent);
+}
+/* the pixel font has no triangles: draw the Completed toggle's in the system font */
+:root.retro.theme-font .toggle-mark {
+  font-family: system-ui, sans-serif;
+}
+
+/* scrollbars: a chunky square yellow handle with bevels on a navy track, pixel arrows */
+:root.retro ::-webkit-scrollbar {
+  width: 18px;
+  height: 18px;
+}
+:root.retro ::-webkit-scrollbar-track {
+  background: #0b1236;
+  border-left: 2px solid #e2e8f6;
+  box-shadow: inset 2px 2px 0 #050a26;
+}
+:root.retro ::-webkit-scrollbar-track:horizontal {
+  border-left: 0;
+  border-top: 2px solid #e2e8f6;
+}
+:root.retro ::-webkit-scrollbar-thumb {
+  background: #ffe45c;
+  border-radius: 0;
+  border: 2px solid #0b1236;
+  box-shadow: inset -3px -3px 0 #c9a91c, inset 3px 3px 0 #fff6b8;
+  min-height: 36px;
+}
+:root.retro ::-webkit-scrollbar-thumb:hover {
+  background: #fff08a;
+}
+/* html, not :root: Edge drops the button states (:single-button, :decrement) after :root */
+html.retro ::-webkit-scrollbar-button:single-button:vertical {
+  display: block;
+  height: 18px;
+  border-left: 2px solid #e2e8f6;
+  background: #16247a center / 10px 6px no-repeat;
+}
+html.retro ::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffe45c' d='M3 0h1v1h1v1h1v1h1v1H0V3h1V2h1V1h1z'/%3E%3C/svg%3E");
+}
+html.retro ::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 4' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffe45c' d='M0 0h7v1H6v1H5v1H4v1H3V3H2V2H1V1H0z'/%3E%3C/svg%3E");
+}
+
+/* the wide pixel font needs more room per field: List, Due date and Time stack in a narrow panel */
+:root.retro.theme-font .detail-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}

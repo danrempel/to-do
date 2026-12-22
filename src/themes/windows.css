@@ -1,0 +1,274 @@
+/*
+ * The "windows" look, shared by styled themes whose style has windows: true (THEMES in theme.ts).
+ * The panels become separate windows spaced by one gap, and a cursor marks the current view,
+ * the open task and the chosen sort order. Everything here reads variables, which each theme
+ * sets in its own file:
+ *
+ *   --win          window background         --win-border   window frame (border shorthand)
+ *   --win-radius   window corners            --win-edge     window box-shadow
+ *   --win-gap      space between windows     --win-rule     line between rows (border shorthand)
+ *   --win-hover    row hover / open task     --cursor       the cursor image (url)
+ *   --field-bg, --field-border, --field-radius, --field-shadow   text fields
+ *   --win-image    optional: a border-image drawn over the frame, for window art (Epoch)
+ */
+:root.windows {
+  --win-gap: 12px;
+}
+
+:root.windows .sidebar,
+:root.windows .pane-header,
+:root.windows .quick-add,
+:root.windows .daily-quote,
+:root.windows .task-list,
+:root.windows .detail-pane,
+:root.windows .modal,
+:root.windows .undo-toast,
+:root.windows .day-gauge,
+:root.windows .stat-card,
+:root.windows .stat-chart,
+:root.windows .stat-lists,
+:root.windows .sort-bar {
+  background: var(--win);
+  border: var(--win-border);
+  border-radius: var(--win-radius);
+  box-shadow: var(--win-edge);
+  border-image: var(--win-image, none);
+  color: var(--text);
+}
+
+/* one gap between windows, everywhere */
+:root.windows .layout {
+  gap: var(--win-gap);
+  padding: var(--win-gap);
+}
+:root.windows .tasks-pane {
+  gap: var(--win-gap);
+  background: none;
+}
+:root.windows .pane-header,
+:root.windows .quick-add {
+  margin: 0;
+}
+:root.windows .quick-add input {
+  background: transparent;
+}
+:root.windows .daily-quote {
+  margin: 0 0 var(--win-gap);
+}
+:root.windows .daily-quote-mark {
+  color: var(--accent);
+}
+:root.windows .task-scroll {
+  padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+}
+:root.windows .task-list {
+  padding: 4px 8px 4px 22px;
+  margin-bottom: var(--win-gap);
+}
+:root.windows .task-scroll > section:last-child .task-list:last-child {
+  margin-bottom: 0;
+}
+/* section titles (Completed, Overdue…) sit between windows */
+:root.windows .group-title {
+  padding: 0 4px var(--win-gap);
+  color: var(--muted);
+}
+:root.windows .group-title.toggle {
+  padding-top: 2px;
+}
+
+/* rows */
+:root.windows .task-row {
+  border-bottom: var(--win-rule);
+  border-radius: 0;
+}
+:root.windows .task-row:hover,
+:root.windows .task-row.selected {
+  background: var(--win-hover);
+}
+:root.windows .task-row.selected .task-title,
+:root.windows .nav-item.active {
+  color: var(--accent);
+}
+
+/* the cursor beside the current view and the open task, inside the window */
+:root.windows .nav-item.active,
+:root.windows .task-row.selected {
+  position: relative;
+}
+:root.windows .nav-item.active::before,
+:root.windows .task-row.selected::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--cursor) no-repeat;
+  image-rendering: pixelated;
+}
+:root.windows .nav-item {
+  padding-left: 26px;
+}
+:root.windows .nav-item.active::before {
+  left: 7px;
+}
+:root.windows .task-row.selected::before {
+  left: -19px;
+}
+:root.windows .nav-item.active {
+  background: none;
+}
+:root.windows .nav-item.active svg {
+  color: var(--accent);
+}
+:root.windows .count {
+  color: var(--accent);
+}
+
+/* text fields */
+:root.windows input:not([type='checkbox']):not([type='radio']),
+:root.windows textarea,
+:root.windows select {
+  background: var(--field-bg);
+  border: var(--field-border);
+  border-radius: var(--field-radius);
+  box-shadow: var(--field-shadow);
+  color: var(--text);
+}
+/* inputs that sit in a window or a box of their own don't get a second frame */
+:root.windows .quick-add input:not([type]),
+:root.windows .sidebar-search input:not([type]),
+:root.windows .search-bar input:not([type]),
+:root.windows .quick-add input[type='text'],
+:root.windows .sidebar-search input[type='search'],
+:root.windows .search-bar input[type='search'] {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+:root.windows .sidebar-search {
+  background: var(--field-bg);
+  border: var(--field-border);
+  border-radius: var(--field-radius);
+  box-shadow: var(--field-shadow);
+}
+:root.windows .undo-btn {
+  color: var(--accent);
+}
+
+/* Stats: windows spaced like the rest, and chunky gauge-style bars (heights in eighths, StatsView) */
+:root.windows .stat-cards,
+:root.windows .stat-chart,
+:root.windows .stat-lists {
+  gap: var(--win-gap);
+  margin-bottom: var(--win-gap);
+}
+:root.windows .stat-chart {
+  gap: 8px;
+}
+:root.windows .stat-bar-fill {
+  border: var(--gauge-border, none);
+  border-bottom: none;
+  border-radius: 0;
+}
+:root.windows .stat-list-bar span {
+  border-radius: 0;
+}
+
+/* the sort bar: a menu window, the cursor on the chosen order */
+:root.windows .sort-bar {
+  margin: 0;
+  padding: 6px 14px;
+  gap: 4px 14px;
+}
+:root.windows .sort-bar::before {
+  content: 'SORT';
+  color: var(--muted);
+}
+:root.windows .sort-bar .segmented {
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  flex-wrap: wrap;
+  gap: 0 6px;
+}
+:root.windows .sort-bar .segmented button,
+:root.windows .sort-bar .segmented button + button {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 8px 6px 8px 20px;
+  color: var(--text);
+  text-shadow: inherit;
+}
+:root.windows .sort-bar .segmented button:hover {
+  color: var(--accent);
+}
+:root.windows .sort-bar .segmented button.on {
+  background: none;
+  color: var(--accent);
+  font-weight: 400;
+  text-shadow: inherit;
+}
+:root.windows .sort-bar .segmented button.on::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--cursor) no-repeat;
+}
+
+@media (max-width: 720px) {
+  :root.windows {
+    --win-gap: 8px;
+  }
+  :root.windows .sort-bar {
+    padding: 4px 8px;
+  }
+  :root.windows .sort-bar::before {
+    display: none; /* the four orders need the whole width on a phone */
+  }
+}
+
+/* open menus are windows too, with the cursor on the chosen item (where the browser allows; see
+   menus in styles.css) */
+@supports (appearance: base-select) {
+  :root.windows ::picker(select) {
+    padding: 8px;
+    background: var(--win);
+    border: var(--win-border);
+    border-radius: var(--win-radius);
+    box-shadow: var(--win-edge);
+    border-image: var(--win-image, none);
+    color: var(--text);
+  }
+  :root.windows option {
+    border-radius: 0;
+  }
+  :root.windows option:hover,
+  :root.windows option:focus-visible {
+    background: var(--win-hover);
+  }
+  /* the 16-bit menus keep a solid arrow */
+  :root.windows select::picker-icon {
+    content: '\25BC';
+    width: auto;
+    height: auto;
+    background: none;
+    mask: none;
+    color: var(--muted);
+    font-size: 0.7em;
+  }
+  :root.windows option::checkmark {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: var(--cursor) center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+}

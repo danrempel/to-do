@@ -1,0 +1,215 @@
+/*
+ * Epoch: a 16-bit RPG look in window art cut from the owner's sheets (art/epoch, built by
+ * build.mjs): textured windows with framed corners in eight styles, chosen per device in
+ * Settings (windowStyles in THEMES, set as <html data-win>), ChronoType by Caveras (a pixel
+ * font after the game's own, src/assets/fonts/chronotype.woff2) and the hand cursor. Its features (own gold accent, windows,
+ * gauge, font) are in THEMES (theme.ts); the shared window layout is windows.css.
+ *
+ * Each window is a 9-slice border-image (8 px pieces drawn at 2×) over its tiled fill, shaded
+ * light at the top to dark at the bottom as the originals are.
+ */
+@font-face {
+  font-family: 'ChronoType';
+  src: url('../assets/fonts/chronotype.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root.epoch {
+  --bg: #050608;
+  --bg-soft: #14161a;
+  --bg-hover: #23262c;
+  --border: #5a6270;
+  --text: #f8f8f8;
+  --muted: #c4cad4;
+  --danger: #ff9a8a;
+  --ok: #8ef0a0;
+  --warn: #ffe070;
+  --flag: #ffb070;
+  --radius: 0;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+
+  /* windows.css: the frame's 8 px pieces at 2×; the border keeps content clear of its lines, and
+     the image reaches past it over fill that matches the tile */
+  --win: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 35%, rgba(0, 0, 0, 0.5)),
+    var(--win-tile) 0 0 / 64px 64px;
+  --win-image: var(--win-frame) 8 / 16px / 0 repeat;
+  --win-border: 10px solid transparent;
+  --win-radius: 0;
+  --win-edge: 0 4px 0 rgba(0, 0, 0, 0.45);
+  --win-rule: 1px dashed rgba(255, 255, 255, 0.16);
+  --win-hover: rgba(255, 255, 255, 0.08);
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12' shape-rendering='crispEdges'%3E%3Cpath fill='%23282828' d='M6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM15 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM15 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM14 3h1v1h-1zM0 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM10 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM9 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1z'/%3E%3Cpath fill='%23686060' d='M6 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM2 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1zM8 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1z'/%3E%3Cpath fill='%23f8f8f8' d='M7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1z'/%3E%3C/svg%3E");
+  --field-bg: rgba(0, 0, 0, 0.35);
+  --field-border: 1px solid rgba(255, 255, 255, 0.45);
+  --field-radius: 0;
+  --field-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.6);
+
+  /* the done gauge (styles.css) */
+  --gauge-border: 2px solid #d8d8d8;
+  --gauge-track: #101010;
+  --gauge-fill: linear-gradient(#fff6c8, #f8d870 50%, #c89838);
+  --gauge-easing: steps(8, end);
+
+  color-scheme: dark;
+  background: radial-gradient(120% 90% at 50% 0%, #141821, #050608 70%);
+}
+:root.epoch body {
+  background: transparent;
+  text-shadow: 1px 1px 0 #000;
+}
+:root.epoch input,
+:root.epoch textarea,
+:root.epoch select,
+:root.epoch button {
+  text-shadow: inherit;
+}
+
+/* the window styles: each id's frame and fill, on <html> for the app and on the Settings swatches */
+:root.epoch,
+:root.epoch [data-win='slate'] {
+  --win-frame: url('/themes/epoch/slate-frame.png');
+  --win-tile: url('/themes/epoch/slate-tile.png');
+}
+:root.epoch[data-win='bronze'],
+:root.epoch [data-win='bronze'] {
+  --win-frame: url('/themes/epoch/bronze-frame.png');
+  --win-tile: url('/themes/epoch/bronze-tile.png');
+}
+:root.epoch[data-win='indigo'],
+:root.epoch [data-win='indigo'] {
+  --win-frame: url('/themes/epoch/indigo-frame.png');
+  --win-tile: url('/themes/epoch/indigo-tile.png');
+}
+:root.epoch[data-win='stone'],
+:root.epoch [data-win='stone'] {
+  --win-frame: url('/themes/epoch/stone-frame.png');
+  --win-tile: url('/themes/epoch/stone-tile.png');
+}
+:root.epoch[data-win='forest'],
+:root.epoch [data-win='forest'] {
+  --win-frame: url('/themes/epoch/forest-frame.png');
+  --win-tile: url('/themes/epoch/forest-tile.png');
+}
+:root.epoch[data-win='wood'],
+:root.epoch [data-win='wood'] {
+  --win-frame: url('/themes/epoch/wood-frame.png');
+  --win-tile: url('/themes/epoch/wood-tile.png');
+}
+:root.epoch[data-win='night'],
+:root.epoch [data-win='night'] {
+  --win-frame: url('/themes/epoch/night-frame.png');
+  --win-tile: url('/themes/epoch/night-tile.png');
+}
+:root.epoch[data-win='crimson'],
+:root.epoch [data-win='crimson'] {
+  --win-frame: url('/themes/epoch/crimson-frame.png');
+  --win-tile: url('/themes/epoch/crimson-tile.png');
+}
+
+/* window art stays sharp when drawn at 2× */
+:root.epoch .sidebar,
+:root.epoch .pane-header,
+:root.epoch .quick-add,
+:root.epoch .daily-quote,
+:root.epoch .task-list,
+:root.epoch .detail-pane,
+:root.epoch .modal,
+:root.epoch .undo-toast,
+:root.epoch .day-gauge,
+:root.epoch .sort-bar,
+:root.epoch .win-swatch {
+  image-rendering: pixelated;
+}
+/* the hand is 16×12, a little wider than windows.css's cursor box */
+:root.epoch .nav-item.active::before,
+:root.epoch .task-row.selected::before,
+:root.epoch .sort-bar .segmented button.on::before {
+  width: 16px;
+  height: 12px;
+  margin-top: -6px;
+}
+
+/* Settings: each window style as a small window of its own */
+:root.epoch .win-swatch {
+  border: 6px solid transparent;
+  border-image: var(--win-frame) 8 / 12px / 0 repeat;
+  border-radius: 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.45)), var(--win-tile) 0 0 / 48px 48px;
+  color: #f8f8f8;
+}
+:root.epoch .win-swatch.on {
+  outline-offset: 1px;
+}
+
+/* the pixel font, while Settings → Theme's font switch is on (.theme-font, theme.ts) */
+:root.epoch.theme-font {
+  font-family: 'ChronoType', system-ui, sans-serif;
+  /* sizes come from crisp-font (styles.css), whole screen pixels per font pixel */
+  /* one weight only: a synthesized bold would smear the pixels */
+  font-synthesis: none;
+}
+:root.epoch.theme-font body {
+  text-shadow: 2px 2px 0 #000;
+}
+:root.epoch.theme-font input,
+:root.epoch.theme-font textarea,
+:root.epoch.theme-font select,
+:root.epoch.theme-font button {
+  font-family: inherit;
+  font-synthesis: inherit;
+}
+/* the browser's date and time fields have a fixed width: tighter padding, so the year fits */
+:root.epoch.theme-font input[type='date'],
+:root.epoch.theme-font input[type='time'] {
+  padding-left: 8px;
+  padding-right: 4px;
+}
+
+:root.epoch .group-title,
+:root.epoch .sort-bar::before {
+  color: var(--muted);
+}
+/* square checkboxes with a gold tick */
+:root.epoch .checkbox {
+  border-radius: 0;
+  border: 2px solid #d8d8d8;
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: inset 1px 1px 0 #000;
+}
+:root.epoch .checkbox.checked {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: #d8d8d8;
+  color: var(--accent);
+}
+:root.epoch .task-row.done .task-title {
+  color: #9aa0aa;
+}
+:root.epoch .btn,
+:root.epoch .segmented button.on {
+  text-shadow: none;
+}
+:root.epoch .modal-backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+:root.epoch .toggle-mark {
+  color: var(--accent);
+}
+
+/* scrollbars: a grey bevelled handle on a black track */
+:root.epoch ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+:root.epoch ::-webkit-scrollbar-track {
+  background: #050608;
+}
+:root.epoch ::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #9098a4, #5a6270);
+  border: 2px solid #050608;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.45), inset -1px -1px 0 rgba(0, 0, 0, 0.5);
+  min-height: 36px;
+}
+:root.epoch ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #a8b0bc, #6a7280);
+}

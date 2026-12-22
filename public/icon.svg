@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Option D1: a checklist, mint on slate. The marks stay inside Android's maskable safe zone
+       (a circle of radius 205 around the centre), so the full-bleed maskable icon is this without corners. -->
+  <rect width="512" height="512" rx="112" fill="#1f2933"/>
+  <g fill="none" stroke="#5eead4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 186l22 22 40-46" stroke-width="22"/>
+    <path d="M250 186h112M250 256h112M250 326h112" stroke-width="26"/>
+  </g>
+  <circle cx="181" cy="256" r="16" fill="#5eead4"/>
+  <circle cx="181" cy="326" r="16" fill="#5eead4"/>
+</svg>

@@ -1,0 +1,309 @@
+/* ---------- Sprite moves for "All done" (JrpgMoves.tsx) ----------
+   Characters and effects are frame strips cut from the owner's sprite sheets (public/celebrate).
+   Each move runs once over --d (MOVE_MS in lib/celebrate.ts); keyframes are percentages of it:
+   the move by 50%, the hit (flash and shake) at 52–62%, "All done for today" from 72%.
+   The copied task rows sit at top 126px, 56px each, so a row's middle is 154px + 56px × its index.
+   Positions across use cqw: the stage's width, as wide as a phone at most. */
+.fx-jrpg { --d: 4.4s; }
+.fx-jrpg .fx-stage { container-type: inline-size; }
+.fx-jrpg * { animation-duration: var(--d); animation-fill-mode: both; animation-timing-function: linear; }
+.fx-jrpg .fx-row { box-sizing: border-box; height: 56px; padding-block: 0; }
+.fx-px {
+  position: absolute;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+  animation-name: var(--frames, none);
+}
+/* frame changes jump (step-end); classes that also move a sprite list both timings */
+.fx-quake { animation-name: fx-quake; }
+.fx-hit { inset: 0; background: #fff; opacity: 0; z-index: 7; animation-name: fx-hit; }
+@keyframes fx-quake { 0%, 52% { translate: 0 0; } 54% { translate: -6px 3px; } 56% { translate: 6px -3px; } 58% { translate: -4px -2px; } 60% { translate: 3px 2px; } 62%, 100% { translate: 0 0; } }
+@keyframes fx-hit { 0%, 52% { opacity: 0; } 54% { opacity: 0.85; } 62%, 100% { opacity: 0; } }
+
+/* the character: steps in from the right, stays in the top corner, leaves at the end */
+.fx-hero {
+  top: 20px; right: 24px; z-index: 4;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3));
+  animation-name: var(--frames), fx-enter;
+  animation-timing-function: step-end, linear;
+}
+@keyframes fx-enter { 0% { translate: 240px 0; opacity: 0; } 8% { translate: 0 0; opacity: 1; } 88% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+/* the battle command, in a menu window */
+.fx-cmd {
+  top: 16px; left: 16px; z-index: 5; padding: 8px 14px; border-radius: 8px; border: 3px solid #e8ecf5;
+  background: linear-gradient(#3550c8, #18256e); box-shadow: 0 4px 0 #0b1238; color: #fff;
+  font: 13px/1.8 'Press Start 2P', monospace; opacity: 0; animation-name: fx-cmd;
+}
+.fx-cmd i { font-style: normal; color: #ffe45c; }
+@keyframes fx-cmd { 0%, 6% { opacity: 0; } 9%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+
+/* the copied tasks' window (or card) goes once its rows are gone */
+.fx-jrpg .fx-ghosts { animation-name: fx-ghosts-out; }
+@keyframes fx-ghosts-out { 0%, 62% { opacity: 1; } 72%, 100% { opacity: 0; } }
+
+/* how the copied tasks leave */
+.fx-jrpg .fx-row:nth-child(1) { --dx: -40px; --rot: -14deg; --sx: -1; --dy: -60px; }
+.fx-jrpg .fx-row:nth-child(2) { --dx: 30px; --rot: 10deg; --sx: 1; --dy: 10px; }
+.fx-jrpg .fx-row:nth-child(3) { --dx: -14px; --rot: -6deg; --sx: -1; --dy: 70px; }
+.fx-out-crumble .fx-row { animation-name: fx-crumble, fx-jitter; animation-timing-function: ease-in, linear; }
+.fx-out-split .fx-row { animation-name: fx-split; animation-timing-function: ease-in; }
+.fx-out-drop .fx-row { animation-name: fx-drop; animation-timing-function: ease-in; }
+.fx-out-puff .fx-row { animation-name: fx-puff-out, fx-jitter; }
+.fx-out-blow .fx-row { animation-name: fx-blow; animation-timing-function: ease-in; }
+.fx-out-zap .fx-row { animation-name: fx-zap; }
+.fx-out-burn .fx-row { animation-name: fx-char; }
+@keyframes fx-crumble { 0%, 53% { transform: none; opacity: 1; } 70%, 100% { transform: translate(var(--dx), 220px) rotate(var(--rot)); opacity: 0; } }
+@keyframes fx-split { 0%, 53% { transform: none; opacity: 1; } 66%, 100% { transform: translateX(calc(var(--sx) * 200px)) skewX(calc(var(--sx) * -25deg)); opacity: 0; } }
+@keyframes fx-drop { 0%, 58% { transform: none; opacity: 1; } 74%, 100% { transform: translate(var(--dx), 260px) rotate(var(--rot)); opacity: 0; } }
+@keyframes fx-puff-out { 0%, 53% { transform: none; opacity: 1; filter: none; } 58% { transform: scale(1.04); } 66%, 100% { transform: scale(1.35); opacity: 0; filter: blur(8px); } }
+@keyframes fx-blow { 0%, 50% { transform: none; opacity: 1; } 68%, 100% { transform: translate(calc(var(--sx) * 320px), var(--dy)) rotate(calc(var(--rot) * 5)) scale(0.4); opacity: 0; } }
+@keyframes fx-zap { 0%, 30% { transform: none; opacity: 1; filter: none; } 31%, 35%, 39%, 43%, 47% { filter: brightness(1.4) drop-shadow(0 0 8px #7cc8ff); } 33%, 37%, 41%, 45%, 49% { filter: none; } 53% { transform: none; opacity: 1; filter: grayscale(1); } 68%, 100% { transform: translateY(40px) scale(0.9); opacity: 0; filter: grayscale(1) blur(2px); } }
+@keyframes fx-char { 0%, 50% { transform: none; opacity: 1; filter: none; } 57% { filter: sepia(1) saturate(5) hue-rotate(-25deg) brightness(0.75); } 70%, 100% { transform: translateY(-34px); opacity: 0; filter: sepia(1) saturate(5) hue-rotate(-25deg) brightness(0.4) blur(3px); } }
+@keyframes fx-jitter { 0%, 15% { translate: 0 0; } 17% { translate: 2px 0; } 19% { translate: -2px 1px; } 21% { translate: 1px -1px; } 23% { translate: -1px 0; } 25% { translate: 2px 1px; } 27% { translate: -2px 0; } 29% { translate: 1px 1px; } 31% { translate: -1px -1px; } 33% { translate: 2px 0; } 35% { translate: -2px 1px; } 37% { translate: 1px 0; } 39% { translate: -1px 1px; } 41% { translate: 2px -1px; } 43% { translate: -2px 0; } 45% { translate: 1px 1px; } 47% { translate: -1px 0; } 49% { translate: 2px 1px; } 51%, 100% { translate: 0 0; } }
+
+/* Edgar: he and the drill pose move as one rig to each row (drill shaft 68px below the rig's top),
+   sweep across it and go back; the pose stands in for his usual frames while drilling */
+.fx-rig { inset: 0; z-index: 4; animation-name: fx-rig-3; animation-timing-function: ease-in-out; }
+.fx-rig-2 { animation-name: fx-rig-2; }
+.fx-rig-1 { animation-name: fx-rig-1; }
+@keyframes fx-rig-3 { 0%, 12% { transform: none; } 15% { transform: translate(0, 86px); } 24% { transform: translate(calc(248px - 100cqw), 86px); } 27% { transform: translate(0, 142px); } 36% { transform: translate(calc(248px - 100cqw), 142px); } 39% { transform: translate(0, 198px); } 48% { transform: translate(calc(248px - 100cqw), 198px); } 54%, 100% { transform: none; } }
+@keyframes fx-rig-2 { 0%, 12% { transform: none; } 15% { transform: translate(0, 86px); } 29% { transform: translate(calc(248px - 100cqw), 86px); } 32% { transform: translate(0, 142px); } 46% { transform: translate(calc(248px - 100cqw), 142px); } 54%, 100% { transform: none; } }
+@keyframes fx-rig-1 { 0%, 12% { transform: none; } 15% { transform: translate(0, 86px); } 46% { transform: translate(calc(248px - 100cqw), 86px); } 54%, 100% { transform: none; } }
+.fx-rig > * { position: absolute; }
+.fx-hide-while { animation-name: var(--frames), fx-enter, fx-off-while; animation-timing-function: step-end, linear, step-end; }
+@keyframes fx-off-while { 0%, 14% { visibility: visible; } 15%, 48% { visibility: hidden; } 49%, 100% { visibility: visible; } }
+.fx-drill-pose {
+  top: 4px; right: 24px; opacity: 0;
+  animation-name: fx-drill-on, var(--frames); animation-duration: var(--d), 0.12s;
+  animation-iteration-count: 1, infinite; animation-timing-function: step-end, step-end;
+}
+@keyframes fx-drill-on { 0%, 14% { opacity: 0; } 15%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+.fx-sparks {
+  top: 126px; left: 0; right: 0; height: 168px; z-index: 3; opacity: 0; animation-name: fx-sparks;
+  background: radial-gradient(circle at 12% 20%, #fff6b8 0 3px, transparent 4px), radial-gradient(circle at 46% 50%, #ffd93a 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 84%, #fff6b8 0 3px, transparent 4px), radial-gradient(circle at 64% 18%, #ffd93a 0 3px, transparent 4px),
+    radial-gradient(circle at 28% 82%, #fff 0 3px, transparent 4px);
+}
+@keyframes fx-sparks { 0%, 14% { opacity: 0; } 16%, 18%, 22%, 26%, 30%, 34%, 38%, 42%, 46% { opacity: 1; } 17%, 20%, 24%, 28%, 32%, 36%, 40%, 44%, 48% { opacity: 0.2; } 50%, 100% { opacity: 0; } }
+
+/* Cyan: four cuts, each his slash at another angle (centred on the rows) */
+.fx-cut { left: calc(50% - 160px); top: 50px; z-index: 3; opacity: 0; animation-name: fx-cut; }
+@keyframes fx-cut { 0%, 15% { opacity: 0; clip-path: inset(0 0 100% 100%); } 17% { opacity: 1; clip-path: inset(0 0 0 0); } 23% { opacity: 1; } 28%, 100% { opacity: 0; clip-path: inset(0 0 0 0); } }
+
+/* Setzer: three reels of the slots sheet's symbols, 45px each, stopping on the last 7 */
+.fx-slot-window {
+  left: 50%; top: 110px; translate: -50% 0; z-index: 5; display: flex; gap: 8px; padding: 10px;
+  background: linear-gradient(#3550c8, #18256e); border: 3px solid #e8ecf5; border-radius: 10px; box-shadow: 0 4px 0 #0b1238;
+  opacity: 0; animation-name: fx-slot-window;
+}
+.fx-reel { width: 84px; height: 45px; overflow: hidden; background: #f8f8f8; border: 2px solid #0b1238; border-radius: 4px; box-sizing: content-box; }
+.fx-strip { animation-name: fx-reel; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+.fx-sym { position: static; display: block; }
+.fx-jackpot {
+  left: 0; right: 0; top: 182px; z-index: 6; text-align: center; font: 20px 'Press Start 2P', monospace; color: #ffe45c;
+  text-shadow: 3px 3px 0 #111827, -2px -2px 0 #111827; opacity: 0; animation-name: fx-jackpot;
+}
+.fx-boom { z-index: 5; opacity: 0; animation-name: var(--frames), fx-boom-on; animation-timing-function: step-end, step-end; }
+@keyframes fx-slot-window { 0%, 10% { opacity: 0; transform: scale(0.6); } 13%, 50% { opacity: 1; transform: none; } 54%, 100% { opacity: 0; transform: scale(1.1); } }
+@keyframes fx-reel { 0%, 12% { transform: none; } 38%, 100% { transform: translateY(-720px); } }
+@keyframes fx-jackpot { 0%, 42% { opacity: 0; transform: scale(0.5); } 45%, 52% { opacity: 1; transform: scale(1.15); } 56%, 100% { opacity: 0; transform: none; } }
+@keyframes fx-boom-on { 0%, 53% { opacity: 0; } 54%, 66% { opacity: 1; } 67%, 100% { opacity: 0; } }
+
+/* Shadow: a spinning star flies to each row's tick, then smoke */
+.fx-star {
+  left: 0; top: 0; z-index: 4; opacity: 0;
+  animation-name: fx-star, var(--frames); animation-duration: var(--d), 0.1s;
+  animation-iteration-count: 1, infinite; animation-timing-function: linear, step-end;
+}
+@keyframes fx-star { 0%, 13% { opacity: 0; transform: translate(calc(100cqw - 110px), 40px); } 14% { opacity: 1; } 22%, 52% { opacity: 1; transform: translate(14px, calc(130px + var(--row) * 56px)); } 56%, 100% { opacity: 0; transform: translate(14px, calc(130px + var(--row) * 56px)); } }
+.fx-smoke {
+  position: absolute; width: 130px; height: 130px; border-radius: 50%; z-index: 5; opacity: 0; animation-name: fx-smoke;
+  background: radial-gradient(circle, #c9cfdd 0 30%, rgba(160, 168, 190, 0.6) 55%, transparent 70%);
+}
+@keyframes fx-smoke { 0%, 52% { opacity: 0; transform: scale(0.2); } 56% { opacity: 0.95; transform: none; } 70%, 100% { opacity: 0; transform: scale(1.8); } }
+
+/* Locke: the rig takes him to the end of each row in turn (a visit every 7% from 12%, the swipe 3–6%
+   into it); each row is snatched into his hand and glints as it goes. No flash or shake: it's a theft */
+.fx-steal-3 { animation-name: fx-steal-3; }
+.fx-steal-2 { animation-name: fx-steal-2; }
+.fx-steal-1 { animation-name: fx-steal-1; }
+@keyframes fx-steal-3 { 0%, 12% { transform: none; } 15%, 19% { transform: translate(-40px, 86px); } 22%, 26% { transform: translate(-40px, 142px); } 29%, 33% { transform: translate(-40px, 198px); } 38%, 100% { transform: none; } }
+@keyframes fx-steal-2 { 0%, 12% { transform: none; } 15%, 19% { transform: translate(-40px, 86px); } 22%, 26% { transform: translate(-40px, 142px); } 31%, 100% { transform: none; } }
+@keyframes fx-steal-1 { 0%, 12% { transform: none; } 15%, 19% { transform: translate(-40px, 86px); } 24%, 100% { transform: none; } }
+.fx-out-steal .fx-row { animation-name: fx-steal-row; animation-timing-function: ease-in; }
+.fx-out-steal .fx-row:nth-child(2) { animation-delay: calc(var(--d) * 0.07); }
+.fx-out-steal .fx-row:nth-child(n + 3) { animation-delay: calc(var(--d) * 0.14); }
+@keyframes fx-steal-row { 0%, 17% { transform: none; opacity: 1; } 18% { transform: translateX(8px) scale(1.03); opacity: 1; } 22%, 100% { transform: translate(calc(50cqw - 110px), -6px) scale(0.05); opacity: 0; } }
+/* the window goes after the last row (each row fewer than three brings it 7% sooner) */
+.fx-jrpg .fx-out-steal .fx-ghosts { animation-name: fx-ghosts-steal; animation-delay: calc(var(--d) * (var(--rows) - 3) * 0.07); }
+@keyframes fx-ghosts-steal { 0%, 35% { opacity: 1; } 40%, 100% { opacity: 0; } }
+.fx-glint {
+  position: absolute; right: 100px; top: calc(140px + var(--row) * 56px); width: 28px; height: 28px; z-index: 5; opacity: 0;
+  background: linear-gradient(#fff, #fff) center / 4px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 4px no-repeat;
+  filter: drop-shadow(0 0 4px #fff6b8); animation-name: fx-glint; animation-delay: calc(var(--d) * 0.07 * var(--row));
+}
+@keyframes fx-glint { 0%, 18% { opacity: 0; transform: scale(0.2) rotate(0); } 20% { opacity: 1; transform: scale(1.2) rotate(45deg); } 24%, 100% { opacity: 0; transform: scale(0.4) rotate(90deg); } }
+.fx-stole { animation-name: fx-stole; }
+@keyframes fx-stole { 0%, 44% { opacity: 0; } 46%, 68% { opacity: 1; } 71%, 100% { opacity: 0; } }
+.fx-quake:has(> .fx-out-steal) { animation-name: none; }
+.fx-out-steal + .fx-hit { display: none; }
+
+/* Strago: bubbles grow and rise while he chants, then the water (Clean Sweep's wave, rolling right to
+   left over its own dark blue) floods up over the rows at the hit and drains away; the rows float off */
+.fx-bubble { z-index: 5; opacity: 0; animation-name: var(--frames), fx-bubble; animation-timing-function: step-end, ease-out; }
+@keyframes fx-bubble { 0%, 16% { opacity: 0; transform: translateY(30px); } 20% { opacity: 1; } 46% { opacity: 1; transform: translateY(-50px); } 50%, 100% { opacity: 0; transform: translateY(-60px) scale(1.6); } }
+.fx-flood { left: 0; right: 0; top: 96px; bottom: 0; overflow: hidden; z-index: 3; }
+.fx-water {
+  position: absolute; inset: 0; opacity: 0.82; image-rendering: pixelated;
+  background: url(/celebrate/wave.png) 0 0 / 192px 48px repeat-x, linear-gradient(transparent 46px, #082870 46px);
+  animation-name: fx-flood, fx-roll; animation-duration: var(--d), 1.2s; animation-iteration-count: 1, infinite; animation-timing-function: ease-out, linear;
+}
+@keyframes fx-flood { 0%, 44% { transform: translateY(100%); } 53%, 62% { transform: none; } 72%, 100% { transform: translateY(100%); } }
+@keyframes fx-roll { to { background-position: -192px 0, 0 0; } }
+.fx-out-wash .fx-row { animation-name: fx-wash; animation-timing-function: ease-in; }
+@keyframes fx-wash { 0%, 47% { transform: none; opacity: 1; } 51% { transform: translate(4px, -8px) rotate(-2deg); } 55% { transform: translate(-10px, -14px) rotate(3deg); opacity: 1; } 68%, 100% { transform: translate(-90cqw, calc(var(--dy) * 0.4)) rotate(calc(var(--rot) * 2)); opacity: 0; } }
+
+/* Crono: steps to the middle of the rows (row 2), spins inside his crescents, steps back */
+.fx-to-middle { top: 8px; right: 16px; animation-name: var(--frames), fx-enter, fx-to-middle; animation-timing-function: step-end, linear, ease-in-out; }
+@keyframes fx-to-middle { 0%, 13% { transform: none; } 16%, 49% { transform: translate(calc(75px - 50cqw), 144px); } 54%, 100% { transform: none; } }
+.fx-orbit { left: 50%; top: 210px; width: 0; height: 0; z-index: 3; opacity: 0; animation-name: fx-orbit; }
+.fx-orbit > div { position: absolute; }
+@keyframes fx-orbit { 0%, 16% { opacity: 0; transform: rotate(0) scale(0.5); } 20% { opacity: 1; } 46% { opacity: 1; transform: rotate(-1800deg) scale(2.4); } 52%, 100% { opacity: 0; transform: rotate(-2100deg) scale(3); } }
+
+/* Robo: centred above the list; the lightning flickers down over it */
+.fx-centred { right: auto; left: calc(50% - 48px); top: 16px; }
+.fx-bolt { top: 90px; z-index: 3; opacity: 0; animation-name: fx-bolt; }
+@keyframes fx-bolt { 0%, 28% { opacity: 0; } 30%, 34%, 38%, 42%, 46% { opacity: 1; } 32%, 36%, 40%, 44% { opacity: 0.25; } 50%, 100% { opacity: 0; } }
+
+/* Lucca: six flames spread across the rows, then embers rise */
+.fx-fire { left: calc((100cqw - 78px) * var(--i) / 5); z-index: 3; opacity: 0; animation-name: var(--frames), fx-fire-on; animation-timing-function: step-end, linear; }
+@keyframes fx-fire-on { 0%, 16% { opacity: 0; } 17%, 48% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.fx-ember { top: 300px; z-index: 5; opacity: 0; animation-name: fx-ember; }
+@keyframes fx-ember { 0%, 50% { opacity: 0; transform: none; } 54% { opacity: 1; } 80%, 100% { opacity: 0; transform: translate(10px, -220px); } }
+
+/* Ayla: her rig's path is made per move (TripleKick), a kick every 10% from 12%, each landing at 17% +
+   10% per kick with a starburst; rows are knocked aside by `translate` as they're hit, then blown away
+   (`transform`) when her spin ends at the hit */
+.fx-kick { right: 90px; z-index: 5; opacity: 0; animation-name: var(--frames), fx-kick-on; animation-timing-function: step-end, step-end; }
+@keyframes fx-kick-on { 0%, 16.9% { opacity: 0; } 17%, 20% { opacity: 1; } 20.1%, 100% { opacity: 0; } }
+.fx-kick-hit { right: auto; animation-name: var(--frames), fx-kick-hit-on; }
+@keyframes fx-kick-hit-on { 0%, 52.9% { opacity: 0; } 53%, 57% { opacity: 1; } 57.1%, 100% { opacity: 0; } }
+.fx-out-kick .fx-row { animation-name: fx-kicked, fx-blow; animation-timing-function: ease-out, ease-in; }
+.fx-out-kick .fx-row:nth-child(2) { animation-delay: calc(var(--d) * 0.1), 0s; }
+.fx-out-kick .fx-row:nth-child(n + 3) { animation-delay: calc(var(--d) * 0.2), 0s; }
+@keyframes fx-kicked { 0%, 16.9% { translate: 0 0; filter: none; } 17% { translate: -16px 3px; filter: brightness(1.5); } 19% { translate: 6px -1px; filter: none; } 21%, 100% { translate: 0 0; } }
+
+/* Magus: orbs circle him while he casts; Dark Matter's starfield (the tile from his techs sheet,
+   drifting) fills the pane behind the tasks, and a triangle of it, rimmed in violet, turns over them.
+   The stage is a stacking context, so the void's negative z-index keeps it under the tasks' window */
+.fx-orbs { right: 72px; top: 68px; width: 0; height: 0; z-index: 5; opacity: 0; animation-name: fx-orbs; }
+.fx-orbs > div { position: absolute; }
+@keyframes fx-orbs { 0%, 12% { opacity: 0; transform: rotate(0); } 15% { opacity: 1; } 46% { opacity: 1; transform: rotate(720deg); } 52%, 100% { opacity: 0; transform: rotate(900deg) scale(0.2); } }
+.fx-void {
+  left: calc(50% - 100vw); width: 200vw; top: 0; bottom: 0; z-index: -1; opacity: 0; image-rendering: pixelated;
+  background: url(/celebrate/dark-matter.png) 0 0 / 64px 128px;
+  animation-name: fx-void, fx-drift; animation-duration: var(--d), 6s; animation-iteration-count: 1, infinite;
+}
+@keyframes fx-void { 0%, 18% { opacity: 0; } 28%, 62% { opacity: 1; } 72%, 100% { opacity: 0; } }
+@keyframes fx-drift { to { background-position: -64px 128px; } }
+.fx-tri { left: 50%; top: 210px; width: 0; height: 0; z-index: 3; opacity: 0; animation-name: fx-tri; animation-timing-function: ease-in; }
+.fx-tri > div { position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; background: #b48cff; clip-path: polygon(50% 0, 93.3% 75%, 6.7% 75%); }
+.fx-tri > div::after {
+  content: ''; position: absolute; inset: 14%; opacity: 0.8; image-rendering: pixelated;
+  background: url(/celebrate/dark-matter.png) 0 0 / 64px 128px; clip-path: polygon(50% 0, 93.3% 75%, 6.7% 75%);
+}
+@keyframes fx-tri { 0%, 26% { opacity: 0; transform: rotate(0) scale(0.3); } 32% { opacity: 1; } 50% { opacity: 1; transform: rotate(240deg) scale(1); } 54% { opacity: 1; transform: rotate(300deg) scale(1.25); } 62%, 100% { opacity: 0; transform: rotate(360deg) scale(1.6); } }
+.fx-out-void .fx-row { animation-name: fx-void-row; }
+@keyframes fx-void-row { 0%, 50% { transform: none; opacity: 1; filter: none; } 54% { transform: scale(0.97); opacity: 1; filter: sepia(1) hue-rotate(220deg) saturate(3) brightness(0.9); } 68%, 100% { transform: translateY(calc(var(--dy) * -0.8)) scale(0.4); opacity: 0; filter: sepia(1) hue-rotate(220deg) saturate(3) blur(6px); } }
+
+/* Crono & Frog: leap in at the top corners and cross diagonally (Frog mirrored with scale, so the
+   moving transform stays free) */
+.fx-dash { left: 0; top: 0; z-index: 4; animation-name: var(--frames), fx-dash-a; animation-timing-function: step-end, linear; }
+.fx-dash-b { scale: -1 1; animation-name: var(--frames), fx-dash-b; }
+@keyframes fx-dash-a { 0%, 8% { transform: translate(-80px, -60px); opacity: 0; } 12%, 28% { transform: translate(16px, 40px); opacity: 1; } 36%, 88% { transform: translate(calc(100cqw - 160px), 300px); opacity: 1; } 94%, 100% { transform: translate(calc(100cqw - 160px), 300px); opacity: 0; } }
+@keyframes fx-dash-b { 0%, 8% { transform: translate(calc(100cqw + 40px), -60px); opacity: 0; } 12%, 28% { transform: translate(calc(100cqw - 125px), 40px); opacity: 1; } 36%, 88% { transform: translate(16px, 300px); opacity: 1; } 94%, 100% { transform: translate(16px, 300px); opacity: 0; } }
+.fx-xs { z-index: 3; opacity: 0; animation-name: fx-xs; }
+@keyframes fx-xs { 0%, 30% { opacity: 0; } 33%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+/* a glow around the character while they chant or gather power (12–36%), in --glow */
+.fx-aura { animation-name: var(--frames), fx-enter, fx-aura; animation-timing-function: step-end, linear, linear; }
+@keyframes fx-aura {
+  0%, 10% { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3)); }
+  14%, 30% { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3)) drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 8px var(--glow)); }
+  36%, 100% { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.3)); }
+}
+/* the starburst at the hit, centred on a point: shared by Kain's landing and Titan's crack */
+.fx-landing { left: calc(50% - 64px); top: calc(62px + var(--rows) * 28px); }
+
+/* Kain: his rig's path is made per move (Jump): up and off the top by 22%, across while out of sight,
+   falling from 40% (from just above the top, so it shows) onto the middle of the rows at the hit (feet at 142px + 28px per row), and back
+   by 70%. He dives tilted, lance first; his shadow grows where he will land */
+.fx-dive { animation-name: var(--frames), fx-enter, fx-dive; animation-timing-function: step-end, linear, step-end; }
+@keyframes fx-dive { 0% { rotate: 0deg; } 40% { rotate: -65deg; } 52%, 100% { rotate: 0deg; } }
+.fx-jump-shadow {
+  position: absolute; left: calc(50% - 36px); top: calc(132px + var(--rows) * 28px); width: 72px; height: 20px; z-index: 3;
+  border-radius: 50%; background: rgba(0, 0, 0, 0.55); opacity: 0; animation-name: fx-jump-shadow;
+}
+@keyframes fx-jump-shadow { 0%, 24% { opacity: 0; transform: scale(0.2); } 30% { opacity: 0.6; } 51% { opacity: 1; transform: scale(1.5); } 53%, 100% { opacity: 0; transform: scale(1.5); } }
+/* the lance's glint, stood on end, streaks behind him (above, in his rig) as he falls */
+.fx-trail { right: -15px; top: -60px; rotate: 90deg; z-index: 3; opacity: 0; animation-name: fx-trail; }
+@keyframes fx-trail { 0%, 41% { opacity: 0; transform: scaleX(0.4); } 44% { opacity: 1; } 51.9% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; } }
+.fx-dust {
+  position: absolute; left: calc(50% - 70px); top: calc(117px + var(--rows) * 28px); width: 140px; height: 50px; z-index: 3;
+  border-radius: 50%; border: 6px solid #e9dcc0; box-sizing: border-box; opacity: 0; animation-name: fx-dust;
+}
+@keyframes fx-dust { 0%, 52% { opacity: 0; transform: scale(0.2); } 54% { opacity: 1; } 64%, 100% { opacity: 0; transform: scale(2); } }
+.fx-out-bounce .fx-row { animation-name: fx-bounce; animation-timing-function: ease-in; }
+@keyframes fx-bounce { 0%, 52% { transform: none; opacity: 1; } 56% { transform: translateY(-22px) rotate(var(--rot)); opacity: 1; } 70%, 100% { transform: translate(calc(var(--sx) * 190px), 200px) rotate(calc(var(--rot) * 4)); opacity: 0; } }
+
+/* Rydia and Titan: he rises from a ground line just under the rows (the earth clips him) while she
+   chants, pounds the list at 40% and at the hit, and sinks again; the ground splits along the middle
+   of the rows (up to where he kneels) and they fall into it */
+.fx-earth { left: 0; right: 0; top: 0; height: calc(150px + var(--rows) * 56px); overflow: hidden; z-index: 3; }
+.fx-titan {
+  right: 10px; bottom: 0; filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.5));
+  animation-name: var(--frames), fx-titan; animation-timing-function: step-end, ease-out;
+}
+@keyframes fx-titan { 0%, 20% { transform: translateY(100%); } 34% { transform: none; } 40% { transform: translateY(6px); } 42%, 51% { transform: none; } 52% { transform: translateY(8px); } 56%, 62% { transform: none; } 72%, 100% { transform: translateY(100%); } }
+.fx-crack {
+  left: 12px; right: 130px; top: calc(114px + var(--rows) * 28px); height: 24px; z-index: 4; background: #120a04; opacity: 0; animation-name: fx-crack;
+  clip-path: polygon(0 50%, 8% 20%, 16% 70%, 26% 30%, 36% 80%, 46% 25%, 56% 75%, 66% 20%, 76% 70%, 86% 30%, 100% 55%, 100% 65%, 86% 45%, 76% 90%, 66% 40%, 56% 95%, 46% 45%, 36% 100%, 26% 50%, 16% 90%, 8% 40%, 0 65%);
+}
+@keyframes fx-crack { 0%, 52% { opacity: 0; transform: scaleX(0.1) scaleY(0.4); } 54% { opacity: 1; transform: scaleY(0.6); } 60% { transform: scaleY(2.2); } 68% { opacity: 1; } 74%, 100% { opacity: 0; transform: scaleY(2.2); } }
+.fx-on-crack { top: calc(78px + var(--rows) * 28px); }
+.fx-out-fall .fx-row:nth-child(2) { --i: 1; }
+.fx-out-fall .fx-row:nth-child(3) { --i: 2; }
+.fx-out-fall .fx-row { animation-name: fx-fall; animation-timing-function: ease-in; }
+@keyframes fx-fall { 0%, 54% { transform: none; opacity: 1; filter: none; } 58% { transform: translateY(-8px) rotate(calc(var(--rot) * 0.4)); opacity: 1; } 70%, 100% { transform: translateY(calc((var(--rows) - 1) * 28px - var(--i, 0) * 56px)) scale(0.3) rotate(var(--rot)); opacity: 0; filter: brightness(0.3); } }
+
+/* Cecil: the Drainer's crescent comes off his swing (30–36%), then a wave of darkness rolls right to
+   left over the rows, from off one side to off the other (36–50%); each burst waits until the wave reaches it (its delay, set per burst).
+   His HP cost bounces up over his head */
+.fx-swing { right: 100px; top: 2px; z-index: 5; opacity: 0; animation-name: var(--frames), fx-swing-on; animation-timing-function: step-end, step-end; }
+@keyframes fx-swing-on { 0%, 29.9% { opacity: 0; } 30%, 36% { opacity: 1; } 36.1%, 100% { opacity: 0; } }
+.fx-darkwave {
+  top: 110px; right: -200px; width: 200px; height: calc(var(--rows) * 56px + 40px); z-index: 3; border-radius: 50% 0 0 50%; opacity: 0;
+  background: radial-gradient(ellipse at 30% 50%, #0b0014 30%, #4b1878 55%, rgba(163, 92, 255, 0.5) 70%, transparent 74%);
+  animation-name: fx-darkwave;
+}
+@keyframes fx-darkwave { 0%, 35% { opacity: 0; transform: none; } 36% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translateX(calc(-100cqw - 220px)); } 51%, 100% { opacity: 0; transform: translateX(calc(-100cqw - 220px)); } }
+.fx-dark-burst { z-index: 4; opacity: 0; animation-name: var(--frames), fx-dark-pop; animation-timing-function: step-end, step-end; }
+@keyframes fx-dark-pop { 0%, 36.9% { opacity: 0; } 37%, 42% { opacity: 1; } 42.1%, 100% { opacity: 0; } }
+.fx-cost {
+  top: 6px; right: 44px; z-index: 6; font: 18px 'Press Start 2P', monospace; color: #fff;
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; opacity: 0; animation-name: fx-cost;
+}
+@keyframes fx-cost { 0%, 40% { opacity: 0; transform: translateY(18px); } 42% { opacity: 1; transform: none; } 44% { transform: translateY(8px); } 46% { transform: translateY(2px); } 56% { opacity: 1; } 60%, 100% { opacity: 0; } }
+.fx-out-darken .fx-row { animation-name: fx-darken; }
+/* the same filter functions at every step, so they blend one by one */
+@keyframes fx-darken { 0%, 38% { filter: brightness(1) sepia(0) hue-rotate(0deg) saturate(1); opacity: 1; transform: none; } 48% { filter: brightness(0.35) sepia(1) hue-rotate(220deg) saturate(3); opacity: 1; } 54% { transform: none; } 66%, 100% { filter: brightness(0) sepia(1) hue-rotate(220deg) saturate(3); opacity: 0; transform: translateX(-40px) skewX(20deg); } }
+
+/* ---------- Preview from Settings (CelebrationPreview in Celebration.tsx) ----------
+   A full-screen page laid out like My Day: the title at the top and the copied tasks from 126px. */
+.fx-preview { position: fixed; inset: 0; z-index: 95; background: var(--bg); color: var(--text); overflow: hidden; cursor: pointer; }
+.fx-preview-title { position: absolute; top: 18px; left: 50%; width: min(100%, 420px); translate: -50% 0; padding: 0 20px; margin: 0; font-size: 1.5rem; }
+.fx-preview .all-done { position: absolute; left: 0; right: 0; top: 330px; margin: 0; }
+.fx-preview-close { position: absolute; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 9; }
+.celebration-list { display: flex; flex-wrap: wrap; gap: 8px; }

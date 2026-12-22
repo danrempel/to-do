@@ -1,0 +1,11 @@
+<!-- The app icon's marks alone, for Android's themed icons (manifest purpose "monochrome"): only the
+     shape counts, the system paints it in the wallpaper's colours. public/icon-monochrome-512.png is
+     rendered from this. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 186l22 22 40-46" stroke-width="22"/>
+    <path d="M250 186h112M250 256h112M250 326h112" stroke-width="26"/>
+  </g>
+  <circle cx="181" cy="256" r="16" fill="#ffffff"/>
+  <circle cx="181" cy="326" r="16" fill="#ffffff"/>
+</svg>

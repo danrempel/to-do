@@ -1,0 +1,31 @@
+# Keeps the free Supabase project from being paused for inactivity by making a small
+# database request every 3 days. Needs two repository secrets:
+#   SUPABASE_URL              e.g. https://xxxx.supabase.co
+#   SUPABASE_PUBLISHABLE_KEY  the project's publishable key (sb_publishable_...) or legacy anon key
+# It calls the ping() function from supabase/schema.sql, which returns 1 and touches no data.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 9 */3 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then echo "SUPABASE_URL secret not set, skipping"; exit 0; fi
+          # The key goes only in the apikey header: new-style publishable keys aren't JWTs, so
+          # they don't belong in an Authorization header. This works for legacy anon keys too.
+          curl --fail --silent --show-error -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+          echo
+          echo "OK"

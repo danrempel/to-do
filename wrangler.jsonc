@@ -1,0 +1,20 @@
+// Cloudflare Worker settings. Pushing to master builds the app and deploys it with these.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "todo-app-native",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // only the reminder API runs code; every other request is served straight from dist/
+    "run_worker_first": ["/api/*"]
+  },
+  // the reminder scheduler (worker/index.ts): its own SQLite storage and an alarm for the next reminder
+  "durable_objects": {
+    "bindings": [{ "name": "SCHEDULER", "class_name": "Scheduler" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Scheduler"] }],
+  "observability": { "enabled": true }
+}
