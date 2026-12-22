@@ -68,6 +68,13 @@
 :root.windows .task-scroll > section:last-child .task-list:last-child {
   margin-bottom: 0;
 }
+/* loose text above the header's window */
+:root.windows .welcome-msg {
+  padding: env(safe-area-inset-top) 4px 0;
+}
+:root.windows .welcome-msg + .pane-header {
+  padding-top: 14px;
+}
 /* section titles (Completed, Overdue…) sit between windows */
 :root.windows .group-title {
   padding: 0 4px var(--win-gap);
