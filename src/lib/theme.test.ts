@@ -252,6 +252,13 @@ describe('crisp pixel fonts', () => {
     expect(crispFontSizes(3, retro)).toEqual({ small: 8, body: 32 / 3, title: 16 });
   });
 
+  it('aims at a font\'s own capital heights when it gives some', () => {
+    const lionheart = THEMES.lionheart.style!.fontPixels!;
+    // 2×: capitals 14 px tall; the usual targets would pick 1 device px per font pixel, 7 px tall
+    expect(crispFontSizes(2, lionheart)).toEqual({ small: 25, body: 25, title: 37.5 });
+    expect(crispFontSizes(2, { grid: 25, cap: 14 }).body).toBe(12.5);
+  });
+
   it('treats a missing or odd density as 1×', () => {
     expect(crispFontSizes(0, terra)).toEqual(crispFontSizes(1, terra));
     expect(crispFontSizes(Number.NaN, terra)).toEqual(crispFontSizes(1, terra));

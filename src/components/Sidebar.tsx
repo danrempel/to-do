@@ -400,6 +400,7 @@ function SyncBadge() {
   return (
     <button
       className={`sync-badge ${bad ? 'bad' : ''}`}
+      data-state={st.state}
       title={st.error ?? ''}
       onClick={() => void syncNow()}
       disabled={st.state === 'off' || st.state === 'signed-out'}

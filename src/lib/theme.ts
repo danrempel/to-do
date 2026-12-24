@@ -14,7 +14,7 @@ import { useSyncExternalStore } from 'react';
 // :root.black…). A styled one also has a look of its own in src/themes/<id>.css and the
 // features below; code asks about features (gaugeFor, soundsFor…), never about a theme's name.
 
-export const SCHEMES = ['light', 'dark', 'black', 'retro', 'steel', 'parchment', 'epoch', 'terra'] as const;
+export const SCHEMES = ['light', 'dark', 'black', 'retro', 'steel', 'parchment', 'epoch', 'terra', 'lionheart'] as const;
 /** The theme actually shown (System resolved to light or dark); also its class on <html>. */
 export type Scheme = (typeof SCHEMES)[number];
 export type ThemeMode = 'system' | Scheme;
@@ -45,6 +45,8 @@ export interface ThemeStyle {
 export interface FontPixels {
   grid: number;
   cap: number;
+  /** Capital heights to aim at, in CSS px, for a font that needs others than CRISP_CAPS. */
+  caps?: { small: number; body: number; title: number };
 }
 
 export interface ThemeDef {
@@ -54,6 +56,8 @@ export interface ThemeDef {
   /** The page background and the sidebar; keep in step with --bg and --bg-soft in the CSS. */
   bg: string;
   soft: string;
+  /** The menu drawer's ground on phones, where it isn't `soft` (the status bar matches it). */
+  drawer?: string;
   /** For Settings, shown while the theme is chosen. */
   description: string;
   style?: ThemeStyle;
@@ -183,6 +187,24 @@ export const THEMES: Record<Scheme, ThemeDef> = {
         { id: 'forest', label: 'Forest' },
         { id: 'moogle', label: 'Moogle' },
       ],
+    },
+  },
+  lionheart: {
+    label: 'Lionheart',
+    dark: true,
+    bg: '#0d0d0d',
+    // icons are checked against the metal windows, not the black between them
+    soft: '#5d5956',
+    drawer: '#0d0d0d',
+    description:
+      'Lionheart is a late-90s RPG menu look: brushed metal windows with a bevelled edge and small black labels, a tall pixel font, a pointing-hand cursor and a yellow progress gauge in My Day and Today. Lists show as squares of their color in the menu. It uses its own yellow in place of the accent color and list colors.',
+    style: {
+      accent: '#f8ee30', // the menu yellow of the mockup (art/lionheart)
+      windows: true,
+      gauge: true,
+      font: 'VT323',
+      // narrow letters 14 font pixels tall: at the usual targets they would come out tiny on 2× screens
+      fontPixels: { grid: 25, cap: 14, caps: { small: 11, body: 12, title: 16 } },
     },
   },
 };
@@ -422,13 +444,13 @@ const CRISP_CAPS = { small: 8, body: 10, title: 15 } as const;
  * pixels, so the browser has no fractional edges to blur. Titles always end up larger than body
  * text, and small text never larger.
  */
-export function crispFontSizes(dpr: number, { grid, cap }: FontPixels): { small: number; body: number; title: number } {
+export function crispFontSizes(dpr: number, { grid, cap, caps = CRISP_CAPS }: FontPixels): { small: number; body: number; title: number } {
   const d = dpr > 0 && Number.isFinite(dpr) ? dpr : 1;
   // device pixels per font pixel, nearest the target
   const steps = (capPx: number) => Math.max(1, Math.round((capPx / cap) * d));
-  const body = steps(CRISP_CAPS.body);
-  const small = Math.min(steps(CRISP_CAPS.small), body);
-  const title = Math.max(steps(CRISP_CAPS.title), body + 1);
+  const body = steps(caps.body);
+  const small = Math.min(steps(caps.small), body);
+  const title = Math.max(steps(caps.title), body + 1);
   const size = (k: number) => (grid * k) / d;
   return { small: size(small), body: size(body), title: size(title) };
 }
@@ -546,7 +568,7 @@ export function coverBar(color: BarColor): () => void {
 
 export const barColors = {
   page: (s: Scheme) => SCHEME_BG[s],
-  sidebar: (s: Scheme) => SCHEME_SOFT[s],
+  sidebar: (s: Scheme) => THEMES[s].drawer ?? SCHEME_SOFT[s],
   /** the photo viewer: .lightbox's 88% black over the page */
   viewer: (s: Scheme) => mix(SCHEME_BG[s], '#000000', 0.88),
   /** a bottom sheet's backdrop: .modal-backdrop's 45% slate over the page */
