@@ -47,6 +47,7 @@ Feature ideas for the app. ★ marks the owner's current top picks. When a featu
 
 ## Done
 
+- Lionheart theme: a late-90s RPG menu look after the owner's mockup (`art/lionheart`): brushed metal windows with small black labels, the menu split into search, views, lists and sync windows, the done gauge beside the header on wide screens, due dates at the right edge, a pointing hand on the task list and the VT323 pixel font.
 - Three Final Fantasy IV moves for "All done" from the owner's sheets: Kain's Jump (he leaps off the screen and dives onto the list lance first), Rydia's Summon Titan (Titan rises and pounds the list until it cracks open) and Cecil's Darkness (a wave of darkness rolls over the list, at a cost to his own HP).
 - Two Chrono Trigger moves for "All done" from the owner's sheets: Ayla's Triple Kick (three kicks with Final Fantasy VI's starbursts, then a spin) and Magus's Dark Matter (orbs, a starfield and a turning triangle the tasks dissolve into).
 - Two more sprite moves for "All done", from the owner's Final Fantasy VI sheets: Locke's Steal (he snatches each task: "Stole 3 tasks!") and Strago's Aqua Rake (bubbles rise, then a flood washes the list away).

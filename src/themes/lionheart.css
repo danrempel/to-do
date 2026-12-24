@@ -1,0 +1,509 @@
+/*
+ * Lionheart: a late-90s RPG menu look after the owner's mockup (art/lionheart/mockup.webp). Brushed
+ * metal windows with a bevelled edge on black, small black labels on their top edge, VT323 (a tall
+ * terminal font, SIL OFL) and a pointing-hand cursor. Its features (own yellow accent, windows,
+ * gauge, font) are in THEMES (theme.ts); the shared window layout is windows.css. The texture
+ * and the hand are drawn by art/lionheart/build.mjs.
+ *
+ * Unlike the other windowed themes, the sidebar is several windows (search, views, lists, sync)
+ * and on wide screens the done gauge sits beside the header.
+ */
+@font-face {
+  font-family: 'VT323';
+  src: url('../assets/fonts/vt323.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root.lionheart {
+  --bg: #0d0d0d;
+  --bg-soft: #1d1b1a;
+  --bg-hover: rgba(255, 255, 255, 0.1);
+  --border: #8d8784;
+  --text: #ffffff;
+  --muted: #e2deda;
+  --danger: #ffa098;
+  --ok: #a6f29a;
+  --warn: #ffe070;
+  --flag: #ffb870;
+  --radius: 0;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+
+  /* windows.css: the bevel is a border image, light on the top and left, dark on the others */
+  --win: url('/themes/lionheart/metal.png') 0 0 / 384px 192px;
+  --win-border: 3px solid transparent;
+  --win-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9'%3E%3Cpath fill='%2335312f' d='M0 0h9v9H0z'/%3E%3Cpath fill='%23c9c3bf' d='M0 0h9L6 3H3v3L0 9z'/%3E%3C/svg%3E") 3 / 1 / 0 stretch;
+  --win-radius: 0;
+  --win-edge: 0 0 0 1px #262322;
+  --win-rule: 1px solid #aaa4a0;
+  --win-hover: transparent; /* the hand marks the row instead */
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h2v1h1v1h1v1h1v1h1v1h1v1h1v3h-1v1h-1v1H8v1H7v1H6v1H3z'/%3E%3Cpath fill='%23fff' d='M4 1h1v1h1v1h1v1h1v1h1v1h1v2H9v1H8v1H7v1H6v1H5v1H4z'/%3E%3C/svg%3E");
+  --hand: url('/themes/lionheart/hand.png');
+  --field-bg: rgba(0, 0, 0, 0.4);
+  --field-border: 1px solid #aaa4a0;
+  --field-radius: 0;
+  --field-shadow: inset 1px 1px 0 rgba(0, 0, 0, 0.6);
+
+  /* the done gauge (styles.css) */
+  --gauge-border: 2px solid #fff;
+  --gauge-track: #262626;
+  --gauge-fill: #f2e520;
+  --gauge-easing: steps(8, end);
+
+  /* the hand: 22×16 drawn at --hand-scale, and the room rows leave for it */
+  --hand-scale: 1.5;
+  --hand-room: 50px;
+
+  color-scheme: dark;
+  background: #0d0d0d;
+}
+:root.lionheart body {
+  background: transparent;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
+}
+:root.lionheart input,
+:root.lionheart textarea,
+:root.lionheart select,
+:root.lionheart button {
+  text-shadow: inherit;
+}
+
+/* ---------- the font, while Settings → Theme's font switch is on ---------- */
+:root.lionheart.theme-font {
+  font-family: 'VT323', ui-monospace, monospace;
+  /* sizes come from crisp-font (styles.css), whole screen pixels per font pixel */
+  /* one weight only: a synthesized bold or italic would smear the pixels */
+  font-synthesis: none;
+}
+:root.lionheart.theme-font body {
+  line-height: 1.3;
+}
+:root.lionheart.theme-font input,
+:root.lionheart.theme-font textarea,
+:root.lionheart.theme-font select,
+:root.lionheart.theme-font button {
+  font-family: inherit;
+  font-synthesis: inherit;
+}
+/* below 1.5× the next sharp size up is twice the body text, far larger than the mockup's titles,
+   which stand out by their capitals instead (!important: theme.ts sets the size inline) */
+@media (max-resolution: 1.49dppx) {
+  :root.lionheart.theme-font {
+    --crisp-title: var(--crisp-body) !important;
+  }
+}
+
+/* ---------- the small black labels on a window's top edge ---------- */
+:root.lionheart {
+  --label-size: 11px;
+}
+:root.lionheart.theme-font {
+  --label-font: 'Press Start 2P', monospace;
+  --label-size: 8px; /* 8 font pixels: sharp at 1×, 2× and 3×; 1.5× below */
+}
+@media (min-resolution: 1.4dppx) and (max-resolution: 1.9dppx) {
+  :root.lionheart.theme-font {
+    --label-size: 10.6667px;
+  }
+}
+:root.lionheart .sidebar-search::before,
+:root.lionheart .tasks-pane > .pane-header:not(.pick-header)::before,
+:root.lionheart .sidebar-footer::before,
+:root.lionheart .nav-section > span,
+:root.lionheart .day-gauge-name {
+  position: absolute;
+  top: -3px;
+  left: 6px;
+  padding: 2px 5px 3px;
+  background: #000;
+  color: #fff;
+  font-family: var(--label-font, inherit);
+  font-size: var(--label-size) !important;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+:root.lionheart .sidebar-search::before {
+  content: 'Search';
+}
+:root.lionheart .tasks-pane > .pane-header:not(.pick-header)::before {
+  content: 'Help';
+}
+:root.lionheart .sidebar-footer::before {
+  content: 'Sync';
+}
+
+/* ---------- the sidebar: a column of windows ---------- */
+:root.lionheart .sidebar {
+  background: var(--bg);
+  border: 0;
+  border-image: none;
+  box-shadow: none;
+  padding: 1px;
+  gap: var(--win-gap);
+}
+:root.lionheart .sidebar > * {
+  flex: none;
+}
+:root.lionheart .sidebar-search,
+:root.lionheart .sidebar > nav,
+:root.lionheart .sidebar > .nav-section,
+:root.lionheart .sidebar-footer {
+  position: relative;
+  margin: 0;
+  background: var(--win);
+  border: var(--win-border);
+  border-image: var(--win-image);
+  border-radius: 0;
+  box-shadow: var(--win-edge);
+  color: var(--text);
+}
+:root.lionheart .sidebar-search {
+  padding: 12px 10px 4px 14px;
+}
+:root.lionheart .sidebar-search:focus-within {
+  border-color: transparent;
+  outline: 1px solid var(--accent);
+}
+:root.lionheart .sidebar > nav {
+  padding: 6px 4px;
+}
+/* the Lists heading and the lists under it are one window: its top half and its bottom half */
+:root.lionheart .sidebar > .nav-section {
+  border-bottom-width: 0;
+  box-shadow: 0 -1px 0 #262322, -1px 0 0 #262322, 1px 0 0 #262322;
+  padding: 4px 8px 0;
+  justify-content: flex-end;
+  z-index: 1;
+}
+:root.lionheart .sidebar > .lists {
+  margin-top: calc(-1px - var(--win-gap)); /* 1px under it, so no seam shows at 1.5× */
+  border-top-width: 0;
+  padding-top: 0;
+  box-shadow: 0 1px 0 #262322, -1px 0 0 #262322, 1px 0 0 #262322;
+}
+:root.lionheart .sidebar > .sidebar-footer {
+  margin-top: auto;
+  padding: 12px 6px 4px;
+}
+:root.lionheart .sync-badge {
+  color: var(--text);
+}
+:root.lionheart .sync-badge[data-state='idle'] {
+  color: var(--ok);
+}
+:root.lionheart .sync-badge.bad {
+  color: var(--danger);
+}
+
+/* menu entries: words and yellow counts, no icons, the arrow beside the current one */
+:root.lionheart .nav-item {
+  border-radius: 0;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+:root.lionheart .nav-item.active {
+  font-weight: 400;
+}
+:root.lionheart .nav-item > svg:not(.list-icon) {
+  display: none;
+}
+/* lists: a square of the list's color (the icon's stroke), where CSS can redraw the icon's path */
+@supports (d: path('M0 0')) {
+  :root.lionheart .nav-item .list-icon {
+    width: 14px;
+    height: 14px;
+    overflow: visible;
+    stroke-width: 9;
+    stroke-linejoin: miter;
+    filter: drop-shadow(1px 1px 0 #000);
+  }
+  :root.lionheart .nav-item .list-icon path {
+    d: path('M7.5 7.5h9v9h-9z');
+  }
+}
+
+/* ---------- the task pane ---------- */
+:root.lionheart .pane-header {
+  position: relative;
+  padding: 14px 12px 6px 16px;
+}
+:root.lionheart .pane-header h1 {
+  text-transform: uppercase;
+  font-weight: 400;
+}
+:root.lionheart .detail-pane .pane-header {
+  /* the panel is the window; its buttons are only a row in it */
+  background: none;
+  border: 0;
+  border-image: none;
+  box-shadow: none;
+}
+:root.lionheart .pane-header h1 .h1-sub {
+  margin-left: 14px;
+  color: var(--text);
+}
+:root.lionheart .quick-add {
+  color: var(--text);
+}
+:root.lionheart .quick-add input::placeholder,
+:root.lionheart .sidebar-search input::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+:root.lionheart .day-gauge {
+  position: relative;
+  padding: 8px 14px 12px;
+  gap: 4px;
+}
+:root.lionheart .day-gauge-label {
+  justify-content: flex-end;
+}
+:root.lionheart .day-gauge-label b span {
+  color: inherit;
+}
+:root.lionheart .day-gauge-bar {
+  height: 16px;
+  border-radius: 0;
+  outline: 2px solid #1a1817;
+}
+
+/* phones, and beside an open task: the gauge under the header, then quick add */
+:root.lionheart .tasks-pane > .day-gauge {
+  order: 0;
+}
+:root.lionheart .tasks-pane:has(> .day-gauge) > .quick-add {
+  order: 1;
+}
+:root.lionheart .tasks-pane:has(> .day-gauge) > .task-scroll {
+  order: 2;
+}
+@media (min-width: 1000px) {
+  /* wide: the gauge beside the header */
+  :root.lionheart .layout:not(.has-detail) .tasks-pane:has(> .day-gauge) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 27%);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane:has(> .day-gauge) > :is(.welcome-msg, .quick-add, .task-scroll) {
+    grid-column: 1 / -1;
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane > .welcome-msg {
+    grid-row: 1;
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane:has(> .day-gauge) > .pane-header {
+    grid-area: 2 / 1;
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane > .day-gauge {
+    grid-area: 2 / 2;
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane:has(> .day-gauge) > .quick-add {
+    grid-row: 3;
+  }
+  :root.lionheart .layout:not(.has-detail) .tasks-pane:has(> .day-gauge) > .task-scroll {
+    grid-row: 4;
+  }
+}
+
+/* the scroller clips what sticks out, so its windows keep their 1px outline inside it */
+:root.lionheart .task-scroll {
+  margin: 0 -1px;
+  padding: 1px 1px calc(24px + env(safe-area-inset-bottom));
+}
+
+/* the quote: plain, in quotation marks */
+:root.lionheart .daily-quote {
+  padding: 8px 44px 10px 16px;
+}
+:root.lionheart .daily-quote-mark {
+  display: none;
+}
+:root.lionheart .daily-quote blockquote {
+  font-style: normal;
+  line-height: inherit;
+}
+:root.lionheart .daily-quote blockquote::before {
+  content: '“';
+}
+:root.lionheart .daily-quote blockquote::after {
+  content: '”';
+}
+:root.lionheart .daily-quote figcaption {
+  margin-top: 2px;
+  color: var(--text);
+}
+
+/* ---------- rows ---------- */
+:root.lionheart .task-scroll .task-list {
+  padding: 6px 12px 12px var(--hand-room);
+}
+:root.lionheart .task-row {
+  padding-left: 4px;
+}
+:root.lionheart .checkbox {
+  width: 22px;
+  height: 22px;
+  margin-top: calc((1lh - 22px) / 2);
+  border-radius: 0;
+  border: 2px solid #fff;
+  background: transparent;
+  box-shadow: 0 0 0 1px #1a1817, inset 0 0 0 1px #1a1817;
+}
+:root.lionheart .checkbox.checked {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+:root.lionheart .checkbox svg {
+  stroke-width: 4;
+}
+:root.lionheart .task-row.done .task-title {
+  color: #c9c4c0;
+}
+:root.lionheart .list-chip {
+  order: -1;
+  color: inherit;
+}
+:root.lionheart .list-chip .list-icon {
+  display: none;
+}
+:root.lionheart .due {
+  text-transform: uppercase;
+  font-weight: 400;
+}
+/* "Inbox • TODAY" */
+:root.lionheart .task-meta:has(> .list-chip) > .due::before {
+  content: '• ';
+  color: var(--text);
+}
+
+/* the hand and arrow on a row. As in the menus this follows there is always one on the list: on the
+   open task, else the row under the pointer, else resting on the first */
+:root.lionheart .task-scroll .task-row.selected::before,
+:root.lionheart .task-scroll:not(:has(.task-row.selected)) .task-row:not(.picking):hover::before,
+:root.lionheart .task-scroll:not(:has(.task-row:is(.selected, .picking, :hover))) > :is(section, .task-list):not(:is(section, .task-list) ~ *) .task-row:first-child::before {
+  content: '';
+  position: absolute;
+  left: calc(2px - var(--hand-room));
+  top: calc(10px + 0.5lh);
+  width: calc(var(--hand-scale) * 22px + 14px);
+  height: calc(var(--hand-scale) * 16px);
+  margin-top: calc(var(--hand-scale) * -8px);
+  background:
+    var(--hand) 0 50% / calc(var(--hand-scale) * 22px) calc(var(--hand-scale) * 16px) no-repeat,
+    var(--cursor) 100% 50% / 14px 14px no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.45));
+}
+:root.lionheart .task-scroll:not(:has(.task-row.selected)) .task-row:not(.picking, .done):hover .task-title,
+:root.lionheart .task-scroll:not(:has(.task-row:is(.selected, .picking, :hover))) > :is(section, .task-list):not(:is(section, .task-list) ~ *) .task-row:first-child:not(.done) .task-title {
+  color: var(--accent);
+}
+
+@media (min-width: 721px) {
+  :root.lionheart {
+    --hand-scale: 2;
+    --hand-room: 64px;
+  }
+}
+@media (min-width: 1000px) {
+  /* room for due dates at the right edge, on the title's line */
+  :root.lionheart .layout:not(.has-detail) .task-list .task-main {
+    position: relative;
+  }
+  :root.lionheart .layout:not(.has-detail) .task-list .task-main:has(> .task-meta > .due) > .task-title {
+    padding-right: 11em;
+  }
+  :root.lionheart .layout:not(.has-detail) .task-list .task-meta > .due {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+  /* so the flag and grip go under the date */
+  :root.lionheart .layout:not(.has-detail) .task-list .task-main:has(> .task-meta > .due) {
+    min-height: 2lh;
+  }
+  :root.lionheart .layout:not(.has-detail) .task-list .task-main:has(> .task-meta > .due) ~ .flag-btn {
+    position: absolute;
+    right: 34px;
+    bottom: 8px;
+    margin: 0;
+  }
+  :root.lionheart .layout:not(.has-detail) .task-list .task-main:has(> .task-meta > .due) ~ .grip {
+    position: absolute;
+    right: 8px;
+    bottom: 15px;
+  }
+  :root.lionheart .layout:not(.has-detail) .task-list .task-meta > .due::before {
+    content: none;
+  }
+}
+/* with a mouse, a row's flag and grip wait for the pointer */
+@media (hover: hover) {
+  :root.lionheart .task-row:not(:hover, :focus-within) :is(.flag-btn:not(.on), .grip) {
+    opacity: 0;
+  }
+}
+
+/* ---------- the rest ---------- */
+:root.lionheart :is(.btn, .segmented, .myday-toggle) {
+  border-radius: 0;
+}
+/* the browser's date and time fields have a fixed width: tighter padding, so the year fits */
+:root.lionheart.theme-font input:is([type='date'], [type='time']) {
+  padding-left: 4px;
+  padding-right: 0;
+}
+:root.lionheart.theme-font input:is([type='date'], [type='time'])::-webkit-calendar-picker-indicator {
+  margin-left: 0;
+}
+/* the unlock and setup screens are a window on black too */
+:root.lionheart .gate {
+  background: var(--bg);
+}
+:root.lionheart .gate .card {
+  background: var(--win);
+  border: var(--win-border);
+  border-image: var(--win-image);
+  border-radius: 0;
+  box-shadow: var(--win-edge);
+}
+:root.lionheart .btn,
+:root.lionheart .segmented button.on {
+  text-shadow: none;
+}
+:root.lionheart .modal-backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+:root.lionheart .toggle-mark {
+  color: var(--accent);
+}
+
+@media (max-width: 720px) {
+  :root.lionheart .sidebar {
+    padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom));
+  }
+  :root.lionheart .task-scroll .task-list {
+    padding-right: 6px;
+  }
+}
+
+/* scrollbars: a bevelled metal handle on black */
+:root.lionheart ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+:root.lionheart ::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+:root.lionheart ::-webkit-scrollbar-thumb {
+  background: #6b6663;
+  border: 2px solid #0d0d0d;
+  border-radius: 0;
+  box-shadow: inset 2px 2px 0 #c9c3bf, inset -2px -2px 0 #35312f;
+  min-height: 36px;
+}
+:root.lionheart ::-webkit-scrollbar-thumb:hover {
+  background: #837d79;
+}

@@ -508,7 +508,7 @@ function DayGauge({ done, total }: { done: number; total: number }) {
   return (
     <div className="day-gauge" role="meter" aria-label="Done today" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-valuetext={`${done} of ${total} done`}>
       <span className="day-gauge-label" aria-hidden="true">
-        DONE
+        <span className="day-gauge-name">DONE</span>
         <b>
           <span>{done}</span>/{total}
         </b>

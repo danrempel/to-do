@@ -11,6 +11,7 @@ import './themes/steel.css';
 import './themes/parchment.css';
 import './themes/epoch.css';
 import './themes/terra.css';
+import './themes/lionheart.css';
 import { applyTheme } from './lib/theme';
 import { startShareReceiver } from './lib/share';
 import { startNotificationActions } from './lib/notifyActions';
